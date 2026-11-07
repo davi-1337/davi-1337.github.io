@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>castles made of sand ~ davi-1337</title>
+<link href="../assets/images.jpeg" rel="icon" type="image/jpeg"/>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #b0b0b0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    ::selection { background: #00ff41; color: #0a0a0a; }
+    a { color: #00ff41; text-decoration: none; }
+    a:hover { color: #fff; }
+    .g { color: #00ff41; }
+
+    nav {
+      padding: 10px 0;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #1a1a1a;
+      font-size: 13px;
+    }
+
+    nav a { margin-right: 20px; color: #666; }
+    nav a:hover { color: #00ff41; }
+
+    .post-header {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 15px;
+    }
+
+    .post-header h1 {
+      color: #00ff41;
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .post-meta { color: #444; font-size: 12px; }
+
+    .post-tag {
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid #222;
+      margin-left: 8px;
+    }
+
+    .post-tag.web2 { border-color: #3b82f6; color: #3b82f6; }
+
+    .post-content h2 {
+      color: #00ff41;
+      font-size: 16px;
+      font-weight: normal;
+      margin: 25px 0 10px 0;
+    }
+
+    .post-content h3 {
+      color: #00ff41;
+      font-size: 15px;
+      font-weight: normal;
+      margin: 20px 0 10px 0;
+    }
+
+    .post-content p { margin-bottom: 12px; }
+    .post-content ul { margin: 10px 0 10px 20px; }
+    .post-content li { margin-bottom: 5px; }
+    .post-content img { max-width: 100%; border: 1px solid #1a1a1a; margin: 15px 0; }
+
+    .post-content blockquote {
+      border-left: 2px solid #00ff41;
+      margin: 15px 0;
+      padding-left: 12px;
+      color: #888;
+    }
+
+    .post-content hr {
+      border: 0;
+      border-top: 1px solid #1a1a1a;
+      margin: 25px 0;
+    }
+
+    .post-content code {
+      color: #00ff41;
+      background: #111;
+      padding: 1px 4px;
+    }
+
+    .post-content pre {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      padding: 12px;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    .post-content pre code {
+      background: transparent;
+      padding: 0;
+      color: #b0b0b0;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 1px solid #1a1a1a;
+      color: #333;
+      font-size: 12px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+<nav>
+<a href="../index.html"><span class="g">[~]</span> home</a>
+<a href="../about.html"><span class="g">[~]</span> about</a>
+</nav>
+<div class="post-header">
+<h1>&gt; Castles Made of Sand: How Browser Sandboxes Really Work (and Why They Crumble)</h1>
+<p class="post-meta">2026-11-07 // davi-1337</p>
+</div>
+<div class="post-content">
+<p>Hello World! I recently decided to dive deeper into logic bugs, specifically within browser sandboxes. And here I am: in today's blog post, I'll try to explain what the browser sandbox is, what Site Isolation is, and how bugs arise in this context.</p>
+
+<h2>Erstwhile</h2>
+<p>I think the best way to start understanding is by beginning at the beginning, right?</p>
+<p>While I was trying to understand how sandboxes actually worked, I stumbled upon a Google document. That was the beginning of it all. (<a href="https://research.google/pubs/analysis-of-uxss-exploits-and-mitigations-in-chromium/">https://research.google/pubs/analysis-of-uxss-exploits-and-mitigations-in-chromium/</a>). Essentially, this Google article addresses and attempts to understand the causes that allow a compromised renderer to achieve UXSS, back when there were fewer mitigations in place.</p>
+<img src="../assets/sandbox-uxss-paper.png" alt="Google research paper on UXSS exploits and mitigations in Chromium"/>
+<p>Many of these bugs were caused by trivial issues, such as missing validation and things of that nature.</p>
+<img src="../assets/sandbox-bug-stats.png" alt="Breakdown of UXSS bug causes in Chromium"/>
+<p>In the Chromium codebase, the browser would decide whether a <code>javascript:</code> URI could execute by checking the current execution context on the stack. If there was no active JS context, it assumed, "The HTML parser initiated this, so it's safe." Researchers realized this and managed to exploit it using tricks and DOM corruption techniques (e.g., forcing the parser to insert an <code>&lt;iframe&gt;</code> containing a cross-origin page from a subtree that wasn't attached to the document).</p>
+<img src="../assets/sandbox-js-uri.png" alt="Diagram of the javascript URI parser bug"/>
+<p>In other words, Google itself admitted that fixing bugs one by one wouldn't solve the problem; this led to the mitigations proposed in this paper, aimed at making this type of bug as costly to exploit as a full RCE.</p>
+
+<h2>But wait, what even IS a sandbox?</h2>
+<p>Okay, the paper kept saying things like "renderer process", "browser process", "sandbox". But what does that even mean? Before we talk about Site Isolation, we need to understand this first. Don't worry, it's easier than it sounds.</p>
+<p>Modern browsers are not one single program. They are actually many programs running at the same time, talking to each other. For us, only two of them matter:</p>
+<ul>
+<li><strong>Browser Process</strong>: the boss. It can do everything you can do on your computer. Read your files, use the internet, talk to the operating system. It controls the tabs, the window, and all the other processes.</li>
+<li><strong>Renderer Process</strong>: the worker. Its job is to take a website (HTML, CSS, JavaScript) and show it on your screen. It runs the JavaScript of every page you visit.</li>
+</ul>
+<p>Now think about this: the renderer's whole job is to run code from random websites. Any website. Including bad ones. So the browser engineers accepted a sad truth: <strong>one day, someone will find a bug and take over the renderer</strong>. It's not "if", it's "when".</p>
+<p>So what do you do if you know the worker will get hacked one day? You lock him in a room. That room is the <strong>sandbox</strong>. The renderer runs inside it, and it can't touch your files, can't install anything, can't talk to the OS directly. If the renderer wants to do something real, like save a file, it has to ask the browser process first. And the browser process checks if the request makes sense.</p>
+<p>So even if an attacker fully owns the renderer, they should be stuck in the room. That's the idea.</p>
+<img src="../assets/sandbox-renderer-room.png" alt="Renderer locked in a sandbox room"/>
+<blockquote><p><em>This image you just saw? That's actually the fix.</em></p></blockquote>
+<p>Cool. The renderer is locked in a room. Problem solved, right?</p>
+<p>Not really. Here is the part that made all those 63 bugs possible:<br/>
+<strong>Back then, many different websites lived in the SAME renderer process.</strong></p>
+<p>Your Gmail and <a href="http://evil.com">evil.com</a> could be in the same process, at the same time. The only thing keeping them apart was the Same-Origin Policy. And remember what the SOP is: just code. A bunch of checks written by humans. And humans forget checks.</p>
+<p>So when one of those logic bugs showed up, the attacker didn't need to break out of any room. Your Gmail's data was already in the same room as him. There was no wall to climb.</p>
+<p>That's the big secret: the sandbox protected <strong>your computer from the renderer</strong>. But nothing protected <strong>one website from another website</strong> inside the same renderer. That was the real hole.</p>
+<img src="../assets/sandbox-shared-process.png" alt="Multiple websites sharing one renderer process"/>
+<p>And this is the problem Google decided to fix. Not by writing more checks. But by changing the whole architecture. Let's see how.</p>
+
+<h2>Site Isolation: one site, one process</h2>
+<p>So how do you fix a problem like this? Remember, the hole was: many websites living in the same renderer, and only code keeping them apart. And code has bugs. It always will.</p>
+<p>Google's answer was beautiful because it's so simple: <strong>if the bug happens because two sites share a process, then never let two sites share a process.</strong></p>
+<p>That's Site Isolation. Every website gets its own renderer process. Only that website. Nothing else. Gmail gets a process. <code>evil.com</code> gets another process. They never mix.</p>
+<p>Now look what happens to our 63 bugs. Imagine the attacker finds a shiny new logic bug and bypasses the Same-Origin Policy. He runs his code, tries to read your Gmail and... there's nothing there. The Gmail data doesn't exist in his process. It's in another process, far away, locked in a different room. The bug still works. The SOP is still broken. But the prize is gone.</p>
+<p>That's the whole trick: <strong>you can't steal what isn't in the room.</strong></p>
+<p>The bug goes from "read the victim's emails" to "congratulations, you broke a check and won nothing". Remember the quote from the paper? That's exactly what they meant: the cost of a UXSS became almost the cost of a full RCE plus a sandbox escape. The most expensive thing in the exploit world.</p>
+<img src="../assets/sandbox-site-isolation.png" alt="Site Isolation: one site per renderer process"/>
+<p>Quick timeline, because it didn't happen overnight:</p>
+<ul>
+<li><strong>Chrome 63 (2017):</strong> Site Isolation existed, but you had to turn it on yourself. Almost nobody did.</li>
+<li><strong>Chrome 67 (2018):</strong> turned on by default on desktop. Fun fact: the main reason wasn't even UXSS. It was <strong>Spectre</strong>, the CPU bug that let one process read another process's memory. Site Isolation was the emergency fix.</li>
+<li><strong>Chrome 77 (2019):</strong> now it also protects against a <strong>fully compromised renderer</strong>. Even if the attacker owns the whole renderer, he still can't get other sites' data.</li>
+</ul>
+<p>And Firefox? Same idea, different name. They call it <strong>Fission</strong>, and it landed in 2021. Same rule: one site, one process.</p>
+<p>So... problem solved forever? You already know the answer. It's never solved forever.</p>
+<p>There are two cracks in this wall. First, "site" is not the same as "origin". Second, the renderer can still <strong>talk</strong> to the browser process. And if it can talk, it can lie.</p>
+
+<h2>Where the sandcastle crumbles</h2>
+<p>Before anything, credit where credit is due. Most of what I'm about to explain comes from two amazing articles by <strong>Masato Kinugawa</strong>: <a href="https://microsoftedge.github.io/edgevr/posts/deep-dive-into-site-isolation-part-1/">Deep Dive into Site Isolation (Part 1)</a> and <a href="https://microsoftedge.github.io/edgevr/posts/deep-dive-into-site-isolation-part-2/">Part 2</a>. When Site Isolation launched in 2018, he went hunting for bugs in it and found more than 10, earning $32k in bounties. If this section makes you curious, go read both. Seriously.</p>
+<p>Now, remember how the last section ended: Site Isolation killed the classic UXSS. But it didn't kill the <em>bugs</em>. It just made them move.</p>
+<p>Before Site Isolation, the bug was "the SOP check inside the renderer is wrong". After Site Isolation, the browser process has to decide everything: which process gets which site, which origin can ask for which cookie, which navigation is allowed. And how does the browser process know who is asking? The renderer <strong>tells</strong> him. Through IPC messages.</p>
+<p>And here's the problem: Chrome's threat model now assumes the renderer can be fully compromised. A hacked renderer can read and write its own memory, which means it can <strong>fake any IPC message</strong>. It can lie about its origin, its URL, everything.</p>
+<p>So the new game is simple: the renderer talks, and the browser process must decide what to believe. Every place where the browser process believes too much... that's a bug. The logic bugs didn't die. They moved from the DOM to the IPC.</p>
+<p>After reading a lot of these bugs, I noticed they fall into a few classes. Let's go through them.</p>
+
+<h3>Class 1: The browser believes the origin the renderer claims</h3>
+<p>The most common one. A renderer sends an IPC saying "hi, I'm <code>target.example</code>, please do X". And somewhere in the browser process, nobody double checks that.</p>
+<ul>
+<li><strong>postMessage origin spoof</strong> (Chromium): Masato found that with a spoofed origin in the renderer's memory, he could send <code>postMessage</code> to cross-site windows and even receive messages meant for other origins. The browser process just wasn't validating the origin on that IPC. Fixed by adding validation in the browser process.</li>
+<li><strong>Blob URL registration</strong> (Chromium, <a href="https://issues.chromium.org/issues/40369644">issue 1035399</a>, CVE-2020-6385): Sergei Glazunov found that the security check for Blob URLs only killed the renderer if the process was "valid". He figured out how to make the process look invalid while keeping it alive, bypassed the check, and created a Blob URL for any site. UXSS.</li>
+<li><strong>Payment Handler API</strong> (Chromium, <a href="https://issues.chromium.org/issues/40096063">issue 40096063</a>): the same-origin check for the <code>url</code> parameter in <code>openWindow</code> was only done inside the renderer. A compromised renderer skips it. Glazunov turned this into local file disclosure AND a UXSS-equivalent primitive.</li>
+<li><strong>Firefox too</strong>: in <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-12424">CVE-2020-12424</a>, the permission UI for WebRTC trusted the URI sent by the content process. The fix, in the words of Mozilla's own engineer: get the principal from the browser side, "instead of trusting one sent up from content".</li>
+</ul>
+
+<h3>Class 2: The check exists, but in the wrong process</h3>
+<p>Sometimes the check is there. It's just running inside the renderer. Which is the process we already assume is evil. Oops.</p>
+<p>The best example is <code>registerProtocolHandler</code> (Chromium). The API had three protections: the protocol must be in an allow-list, the destination URL must be same-origin, and the user must accept a prompt. Problem: the first two checks lived in the renderer, and the prompt calculated the origin from the (spoofable) destination URL. Masato chained all three, registered a <code>data:text/html</code> URL as a protocol handler, clickjacked a victim into clicking a <code>tel:</code> link, and got his script executing inside the victim's process. Fixed by moving the checks to the browser process.</p>
+<p>The rule of thumb: <strong>a security check that runs in the renderer protects nothing.</strong> The renderer is the attacker.</p>
+
+<h3>Class 3: Process confusion, aka "the page landed in the wrong room"</h3>
+<p>Site Isolation's whole job is deciding which process hosts which page. So any bug in that decision is fatal. And the edge cases are where it breaks:</p>
+<ul>
+<li><strong>data: URL restore bug</strong> (Chromium): a <code>data:</code> iframe inherits the Site of whoever started the navigation. But after a browser crash and restore, Site Isolation <em>forgot</em> the navigation initiator and just put the <code>data:</code> URL in the same process as the parent frame. Attacker crashes the browser on purpose, victim clicks "Restore", bypass.</li>
+<li><strong>blob:null opaque origin</strong> (Chromium): Blob URLs created from opaque origins look like <code>blob:null/[GUID]</code>. No domain name, so Site Isolation fell back to origin comparison. But the origin is always <code>null</code>, for every site. Two different sites with <code>blob:null</code> URLs were treated as same-site. This exact bug pattern goes all the way back to <a href="https://issues.chromium.org/issues/40092507">issue 40092507</a>, the first Site Isolation bypass ever found, by Masato in Chrome 61.</li>
+<li><strong>Reader mode GUID reuse</strong> (Chromium): Reader mode pages used a <code>chrome-distiller://[GUID]/?url=...</code> scheme, and the GUID could be reused for a different site. Open the victim's site, navigate it to Reader mode with the same GUID, and now attacker and victim share one process.</li>
+<li><strong>Firefox's version of this class</strong> is beautiful: <a href="https://www.cve.org/CVERecord?id=CVE-2026-74939">CVE-2026-74939</a>. A compromised content process forged an IPDL message with a field called <code>RemoteTypeOverride</code>, and the parent process just... accepted it. The navigation landed in a <code>privilegedabout</code> process, which is way more privileged than any web process. The fix was literally "validate RemoteTypeOverride".</li>
+</ul>
+
+<h3>The pattern</h3>
+<p>Look at all three classes. They're the same bug wearing different clothes:</p>
+<p><strong>A piece of code received an identity claim from across a process boundary, and used it without checking.</strong></p>
+<p>Before Site Isolation, the claim was "this document has this origin" inside one process. After Site Isolation, the claim is "this IPC message comes from this site" across processes. Same mistake, new address. That's what I mean when I say logic bugs don't die. They migrate.</p>
+<p>And if the bugs migrated to IPC...</p>
+
+<h2>Conclusion: castles made of sand</h2>
+<p>Let's recap the whole journey.</p>
+<p>We started with 63 bugs that all had the same DNA: logic mistakes. Missing checks, wrong assumptions, code that trusted what it shouldn't trust. Google's own researchers read every single one of them and reached an uncomfortable conclusion: fixing them one by one would never be enough.</p>
+<p>So they changed the game. Site Isolation took the Same-Origin Policy, which was just software checks inside a shared process, and turned it into real walls. One site, one process. You can't steal what isn't in the room.</p>
+<p>But walls don't fix human nature. The checks still have to exist somewhere. They just moved to a new address: the IPC layer. And as we saw, every Site Isolation bypass is the same old bug wearing new clothes. A message crosses a process boundary carrying an identity claim, and somebody believes it without checking. The browser believes the renderer. The extension believes the content script. The GPU process believes the namespace. Same mistake, new address.</p>
+<p>That's the real lesson of this post. Mitigations like Site Isolation don't kill bug classes. They raise the price. A UXSS used to cost one missing <code>if</code>. Now it costs a compromised renderer plus a clever lie told to the right process. The bugs are still there. They're just more expensive.</p>
+<p>Jimi Hendrix said that castles made of sand slip into the sea, eventually. He was right. But here's what he didn't say: every time the sea takes the castle, we learn a little more about how to build the next one. And honestly? Watching how they fall is the fun part.</p>
+<p>Thanks for reading. Now go build some sandcastles. Or better: go find where they crumble.</p>
+
+<h2>References</h2>
+<ul>
+<li><a href="https://research.google/pubs/analysis-of-uxss-exploits-and-mitigations-in-chromium/">Analysis of UXSS exploits and mitigations in Chromium</a> — Moroz &amp; Glazunov, Google (the paper that started this post)</li>
+<li><a href="https://microsoftedge.github.io/edgevr/posts/deep-dive-into-site-isolation-part-1/">Deep Dive into Site Isolation (Part 1)</a> and <a href="https://microsoftedge.github.io/edgevr/posts/deep-dive-into-site-isolation-part-2/">(Part 2)</a> — Masato Kinugawa</li>
+<li><a href="https://www.chromium.org/developers/design-documents/site-isolation/">Site Isolation Design Document</a> — Chromium</li>
+<li><a href="https://www.chromium.org/Home/chromium-security/site-isolation/">Site Isolation (Chromium Security)</a> — status and threat model</li>
+<li><a href="https://www.usenix.org/system/files/sec19-reis.pdf">Site Isolation: Process Separation for Web Sites within the Browser</a> — Reis et al., USENIX Security 2019</li>
+<li><a href="https://security.googleblog.com/2018/07/mitigating-spectre-with-site-isolation.html">Mitigating Spectre with Site Isolation in Chrome</a> — Google Security Blog</li>
+<li><a href="https://hacks.mozilla.org/2021/05/introducing-firefoxs-new-site-isolation-security-architecture/">Introducing Firefox's new Site Isolation Security Architecture</a> — Mozilla Hacks (Fission)</li>
+<li><a href="https://googleprojectzero.blogspot.com/2019/04/virtually-unlimited-memory-escaping.html">Virtually Unlimited Memory: Escaping the Chrome Sandbox</a> — Mark Brand, Project Zero</li>
+<li><a href="https://www.usenix.org/conference/usenixsecurity22/presentation/kim">FuzzOrigin: Detecting UXSS vulnerabilities in Browsers through Origin Fuzzing</a> — USENIX Security 2022</li>
+<li>Chromium issues mentioned: <a href="https://issues.chromium.org/issues/40092507">40092507</a>, <a href="https://issues.chromium.org/issues/40369644">1035399</a>, <a href="https://issues.chromium.org/issues/40369805">1030901</a>, <a href="https://issues.chromium.org/issues/40096063">40096063</a></li>
+</ul>
+</div>
+<footer>
+<p><a href="../index.html">&lt;- home</a> // davi-1337 &copy; 2026</p>
+</footer>
+</body>
+</html>
