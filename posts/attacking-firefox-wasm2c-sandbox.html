@@ -5,10 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d0c">
   <title>Attacking Firefox&#x27;s wasm2c Sandbox ~ davi-1337</title>
-  <meta name="description" content="Attacking Firefox&#x27;s wasm2c Sandbox · davi-1337">
+  <meta name="description" content="I wanted to know what happens when Firefox hands a file to a third-party library. That question took me into RLBox, WebAssembly and a surprising amount of C.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/site.js"></script>
+  <!-- social:start -->
+  <link rel="canonical" href="https://davi-1337.github.io/posts/attacking-firefox-wasm2c-sandbox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="davi-1337">
+  <meta property="og:title" content="Attacking Firefox&#x27;s wasm2c Sandbox">
+  <meta property="og:description" content="I wanted to know what happens when Firefox hands a file to a third-party library. That question took me into RLBox, WebAssembly and a surprising amount of C.">
+  <meta property="og:url" content="https://davi-1337.github.io/posts/attacking-firefox-wasm2c-sandbox.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://davi-1337.github.io/assets/social/attacking-firefox-wasm2c-sandbox.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Attacking Firefox&#x27;s wasm2c Sandbox. In early September, I finally took some time to look into and understand RLBox [...]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@davi1337_">
+  <meta name="twitter:title" content="Attacking Firefox&#x27;s wasm2c Sandbox">
+  <meta name="twitter:description" content="I wanted to know what happens when Firefox hands a file to a third-party library. That question took me into RLBox, WebAssembly and a surprising amount of C.">
+  <meta name="twitter:image" content="https://davi-1337.github.io/assets/social/attacking-firefox-wasm2c-sandbox.png">
+  <meta name="twitter:image:alt" content="Attacking Firefox&#x27;s wasm2c Sandbox. In early September, I finally took some time to look into and understand RLBox [...]">
+  <meta property="article:published_time" content="2026-10-17">
+  <meta property="article:tag" content="browser">
+  <!-- social:end -->
 </head>
 <body data-original="en">
   <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +40,7 @@
       <a href="../index.html" aria-current="location">blog</a>
       <a href="../ai.html">AI</a>
       <a href="../about.html">about</a>
-      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="../index.html?tag=ctf#posts">ctf</a>
       <a href="https://github.com/davi-1337">github</a>
     </nav>
     <nav class="language" aria-label="Language">

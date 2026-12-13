@@ -16,7 +16,13 @@
     for (const link of document.querySelectorAll(".brand, .top nav:not(.language) a, .post-meta a, .bottom a")) {
       const target = new URL(link.href);
       if (target.origin !== location.origin) continue;
-      link.href = new URL("../pt/" + target.pathname.split("/").pop() + target.search, assets);
+      link.href = new URL("../pt/" + target.pathname.split("/").pop() + target.search + target.hash, assets);
+    }
+    for (const link of document.querySelectorAll(".post-content a[hreflang=en]")) {
+      const target = new URL(link.href);
+      if (target.origin !== location.origin || !target.pathname.startsWith("/posts/")) continue;
+      target.searchParams.set("lang", "pt");
+      link.href = target;
     }
     language.setAttribute("aria-label", "Idioma");
     language.querySelector("[lang=en]").removeAttribute("aria-current");

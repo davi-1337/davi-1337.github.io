@@ -13,6 +13,26 @@
   <link rel="preload" href="../assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/site.js"></script>
+  <!-- social:start -->
+  <link rel="canonical" href="https://davi-1337.github.io/pt/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="davi-1337">
+  <meta property="og:title" content="oi, eu sou o davi">
+  <meta property="og:description" content="davi-1337, estudante e hacker. Meus posts sobre segurança, browsers, CTF e AI.">
+  <meta property="og:url" content="https://davi-1337.github.io/pt/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://davi-1337.github.io/assets/social/index-ptbr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="oi, eu sou o davi. sou estudante e hacker. escrevo sobre browsers, segurança e o que eu descubro quebrando as coisas. [...]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@davi1337_">
+  <meta name="twitter:title" content="oi, eu sou o davi">
+  <meta name="twitter:description" content="davi-1337, estudante e hacker. Meus posts sobre segurança, browsers, CTF e AI.">
+  <meta name="twitter:image" content="https://davi-1337.github.io/assets/social/index-ptbr.png">
+  <meta name="twitter:image:alt" content="oi, eu sou o davi. sou estudante e hacker. escrevo sobre browsers, segurança e o que eu descubro quebrando as coisas. [...]">
+  <!-- social:end -->
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -22,7 +42,7 @@
       <a href="../pt/index.html" aria-current="page">blog</a>
       <a href="../pt/ai.html">AI</a>
       <a href="../pt/about.html">sobre</a>
-      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="../pt/index.html?tag=ctf#posts">ctf</a>
       <a href="https://github.com/davi-1337">github</a>
     </nav>
     <nav class="language" aria-label="Idioma">
@@ -36,6 +56,20 @@
         <h1 id="hello"><span>oi, eu sou o <span class="lime">davi</span></span> <small>a.k.a. <b>bolabola</b></small></h1>
         <p>sou estudante e hacker. escrevo sobre browsers, segurança e o que eu descubro quebrando as coisas.</p>
         <p>ultimamente tenho estudado <a href="./ai.html">machine learning</a>.</p>
+        <div class="profiles" role="group" aria-label="Portfólio e redes sociais">
+          <a class="portfolio" href="https://davi.fly/" rel="me" aria-label="davi.fly · Portfólio">
+            davi.fly <svg width="13" height="13" aria-hidden="true"><use href="../assets/profiles.svg#arrow"/></svg>
+          </a>
+          <a href="https://x.com/davi1337_" rel="me" aria-label="X (Twitter)" title="X (Twitter)">
+            <svg width="20" height="20" aria-hidden="true"><use href="../assets/profiles.svg#x"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/maglev/" rel="me" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="19" height="19" aria-hidden="true"><use href="../assets/profiles.svg#linkedin"/></svg>
+          </a>
+          <a href="https://github.com/davi-1337" rel="me" aria-label="GitHub" title="GitHub">
+            <svg width="19" height="19" aria-hidden="true"><use href="../assets/profiles.svg#github"/></svg>
+          </a>
+        </div>
       </div>
       <button type="button" class="avatar" disabled title="Trocar foto" aria-label="Trocar foto">
         <img class="photo" src="../assets/perfil/ascii.png" width="132" height="132" alt="Davi em ASCII art">
@@ -76,6 +110,21 @@
         <a class="tag" data-tag="browser" href="./index.html?tag=browser">#browser</a>
       </li>
       <li>
+        <time datetime="2026-09-08T03:29:23.608Z">08 set 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/hitcon-2024.html?lang=pt">HITCON 2024</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
+      </li>
+      <li>
+        <time datetime="2026-09-03T20:50:57.899Z">03 set 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/whoami.html?lang=pt">Whoami</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
+      </li>
+      <li>
+        <time datetime="2026-09-03T20:50:23.009Z">03 set 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/babypwn.html?lang=pt">BabyPwn</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
+      </li>
+      <li>
         <time datetime="2026-08-05">05 ago 2026</time>
         <a class="post-link" lang="en" hreflang="en" href="../posts/access-denied-nt-internals.html?lang=pt">Access Denied (NT Access Internals)</a>
         <a class="tag" data-tag="windows" href="./index.html?tag=windows">#windows</a>
@@ -88,12 +137,17 @@
       <li>
         <time datetime="2026-07-01">01 jul 2026</time>
         <a class="post-link" lang="en" hreflang="en" href="../posts/sekai-ctf-2026-afc-0day.html?lang=pt">SEKAICTF 2026</a>
-        <a class="tag" data-tag="pwn" href="./index.html?tag=pwn">#pwn</a>
+        <span><a class="tag" data-tag="pwn" href="./index.html?tag=pwn">#pwn</a> <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a></span>
       </li>
       <li>
         <time datetime="2026-06-11">11 jun 2026</time>
         <a class="post-link" lang="en" hreflang="en" href="../posts/out-of-tune-cve-2026-3540.html?lang=pt">Out of Tune (CVE-2026-3540)</a>
         <a class="tag" data-tag="browser" href="./index.html?tag=browser">#browser</a>
+      </li>
+      <li>
+        <time datetime="2026-05-25T00:27:54.337Z">24 mai 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/defcon-quals-26.html?lang=pt">DEFCON Quals 26</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
       </li>
       <li>
         <time datetime="2026-03-17">17 mar 2026</time>
@@ -109,6 +163,16 @@
         <time datetime="2026-02-15">15 fev 2026</time>
         <a class="post-link" lang="en" hreflang="en" href="../posts/hello-world.html?lang=pt">hello world</a>
         <a class="tag" data-tag="misc" href="./index.html?tag=misc">#misc</a>
+      </li>
+      <li>
+        <time datetime="2025-12-26T16:06:14.065Z">26 dez 2025</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/starshard-university-ctf-2025.html?lang=pt">Starshard - University CTF 2025</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
+      </li>
+      <li>
+        <time datetime="2025-12-26T14:08:07.522Z">26 dez 2025</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/universityctf-2025.html?lang=pt">UniversityCTF 2025</a>
+        <a class="tag" data-tag="ctf" href="./index.html?tag=ctf#posts">#ctf</a>
       </li>
       </ul>
       <p id="no-posts" hidden>nenhum post por aqui. <button type="button">limpar filtros</button></p>

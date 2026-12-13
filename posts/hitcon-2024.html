@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>HITCON 2024 ~ davi-1337</title>
+  <meta name="description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+  <!-- social:start -->
+  <link rel="canonical" href="https://davi-1337.github.io/posts/hitcon-2024.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="davi-1337">
+  <meta property="og:title" content="HITCON 2024">
+  <meta property="og:description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <meta property="og:url" content="https://davi-1337.github.io/posts/hitcon-2024.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://davi-1337.github.io/assets/social/hitcon-2024.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="HITCON 2024. Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. [...]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@davi1337_">
+  <meta name="twitter:title" content="HITCON 2024">
+  <meta name="twitter:description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <meta name="twitter:image" content="https://davi-1337.github.io/assets/social/hitcon-2024.png">
+  <meta name="twitter:image:alt" content="HITCON 2024. Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. [...]">
+  <meta property="article:published_time" content="2026-09-08T03:29:23.608Z">
+  <meta property="article:tag" content="ctf">
+  <!-- social:end -->
+</head>
+<body data-original="en">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../index.html" aria-current="location">blog</a>
+      <a href="../ai.html">AI</a>
+      <a href="../about.html">about</a>
+      <a href="../index.html?tag=ctf#posts">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="../posts/hitcon-2024.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/hitcon-2024.html?lang=pt" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta"><time datetime="2026-09-08T03:29:23.608Z">08 Sep 2026</time> <a class="tag" data-tag="ctf" href="../index.html?tag=ctf#posts">#ctf</a></div>
+        <h1>HITCON 2024</h1>
+      </header>
+      <div class="post-content">
+        <blockquote class="origin" cite="https://davi1337.gitbook.io/public/hitcon-2024">
+          <span aria-hidden="true">&gt;</span>
+          <span>I moved this excerpt from <a href="https://davi1337.gitbook.io/public">my old GitBook</a> to this blog.</span>
+        </blockquote>
+        <p>Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D</p>
+        <h2>The V8 sandbox</h2>
+        <p>The V8 heap sandbox is basically a huge reserved memory region where V8 keeps all the untrusted Javascript objects. Even if a bug gives to us arbitrary read/write in the heap, V8 tries to keep this access trapped inside that region. Instead of storing raw 64-bit pointers, it uses offsets for objects inside the sandbox and pointer tables for objects outside of it.</p>
+        <p>Challenge by <strong>ljp_tw</strong>.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
+</body>
+</html>
