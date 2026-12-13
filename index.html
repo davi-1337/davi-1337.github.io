@@ -1,181 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>davi-1337 ~ blog</title>
-  <link rel="icon" type="image/jpeg" href="./assets/images.jpeg">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 20px;
-    }
-
-    .logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 2px solid #00ff41;
-      margin-bottom: 15px;
-      filter: grayscale(30%);
-      transition: filter 0.3s;
-    }
-
-    .logo:hover {
-      filter: grayscale(0%);
-      box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
-    }
-
-    .ascii-title {
-      color: #00ff41;
-      font-size: 11px;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      white-space: pre;
-    }
-
-    .tagline { color: #555; font-size: 13px; }
-    .g { color: #00ff41; }
-
-    nav {
-      margin: 20px 0;
-      padding: 8px 0;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-
-    nav a { margin-right: 20px; color: #666; font-size: 13px; }
-    nav a:hover, nav a.active { color: #00ff41; }
-
-    .post-list { list-style: none; margin-top: 20px; }
-
-    .post-list li {
-      padding: 12px 0;
-      border-bottom: 1px solid #111;
-      transition: padding-left 0.2s;
-    }
-
-    .post-list li:hover { padding-left: 5px; }
-
-    .post-date { color: #444; font-size: 12px; margin-right: 10px; }
-
-    .post-tag {
-      font-size: 11px;
-      padding: 1px 6px;
-      border: 1px solid #222;
-      margin-left: 8px;
-    }
-
-    .post-tag.web3 { border-color: #8b5cf6; color: #8b5cf6; }
-    .post-tag.pwn { border-color: #ef4444; color: #ef4444; }
-    .post-tag.web2 { border-color: #3b82f6; color: #3b82f6; }
-    .post-tag.win { border-color: #f59e0b; color: #f59e0b; }
-
-    .blink { animation: b 1s step-end infinite; }
-    @keyframes b { 50% { opacity: 0; } }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 15px;
-      border-top: 1px solid #1a1a1a;
-      color: #333;
-      font-size: 12px;
-      text-align: center;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>blog ~ davi-1337</title>
+  <meta name="description" content="Davi’s notes on browser internals, security research and machine learning.">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="pt-BR" href="./pt/index.html">
+  <link rel="alternate" hreflang="x-default" href="./index.html">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
 </head>
 <body>
-
-  <div class="header">
-    <img src="./assets/images.jpeg" alt="davi-1337" class="logo">
-    <pre class="ascii-title">
-     _            _
-  __| | __ ___   _(_)
- / _` |/ _` \ \ / / |
-| (_| | (_| |\ V /| |
- \__,_|\__,_| \_/ |_|
-       matsuyama
-    </pre>
-  </div>
-
-  <nav>
-    <a href="index.html" class="active"><span class="g">[~]</span> home</a>
-    <a href="http://davi1337.gitbook.io/"><span class="g">[~]</span> ctf</a>
-
-    <a href="about.html"><span class="g">[~]</span> about</a>
-  </nav>
-
-  <ul class="post-list">
-    <li>
-      <span class="post-date">2026-11-07</span>
-      <a href="./posts/castles-made-of-sand.html">Castles Made of Sand: How Browser Sandboxes Really Work (and Why They Crumble)</a>
-    </li>
-    <li>
-      <span class="post-date">2026-10-17</span>
-      <a href="./posts/attacking-firefox-wasm2c-sandbox.html">Attacking Firefox's wasm2c Sandbox</a>
-    </li>
-    <li>
-      <span class="post-date">2026-08-05</span>
-      <a href="./posts/access-denied-nt-internals.html">Access Denied (NT Access Internals)</a>
-    </li>
-    <li>
-      <span class="post-date">2026-07-12</span>
-      <a href="./posts/origin-story-sop-internals.html">Origin Story (SOP Internals)</a>
-    </li>
-    <li>
-      <span class="post-date">2026-07-01</span>
-      <a href="./posts/sekai-ctf-2026-afc-0day.html">SEKAICTF 2026</a>
-    </li>
-    <li>
-      <span class="post-date">2026-06-11</span>
-      <a href="./posts/out-of-tune-cve-2026-3540.html">Out of Tune (CVE-2026-3540)</a>
-    </li>
-    <li>
-      <span class="post-date">2026-03-17</span>
-      <a href="./posts/how-to-do-good-research-en.html">[EN] how to do good research</a>
-    </li>
-    <li>
-      <span class="post-date">2026-03-17</span>
-      <a href="./posts/how-to-do-good-research-ptbr.html">[PTBR] how to do good research</a>
-    </li>
-    <li>
-      <span class="post-date">2026-02-15</span>
-      <a href="./posts/hello-world.html">hello world</a>
-    </li>
-    
-    
-    <!--
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="./index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="./index.html" aria-current="page">blog</a>
+      <a href="./ai.html">AI</a>
+      <a href="./about.html">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="./index.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="./pt/index.html" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <h1 id="hello"><span>hi, i'm <span class="lime">davi</span></span> <small>a.k.a. <b>bolabola</b></small></h1>
+        <p>i'm a student and a hacker. i write about browsers, security and what i learn by breaking things.</p>
+        <p>lately i've been studying <a href="./ai.html">machine learning</a>.</p>
+      </div>
+      <button type="button" class="avatar" disabled title="Switch photo" aria-label="Switch photo">
+        <img class="photo" src="./assets/perfil/ascii.png" width="132" height="132" alt="ASCII portrait of Davi">
+        <img class="pin" src="./assets/perfil/smiley.png" width="40" height="40" alt="">
+      </button>
+    </section>
+    <section class="archive" aria-labelledby="posts">
+      <div class="archive-title">
+        <h2 id="posts">posts</h2>
+        <button type="button" class="random" data-random hidden>random</button>
+        <button class="find" type="button" aria-keyshortcuts="/" hidden aria-expanded="false" aria-controls="search-box">search</button>
+      </div>
+      <div id="search-box" hidden>
+        <input type="search" autocomplete="off" aria-label="Search titles and tags" placeholder="search titles and tags…" id="query">
+        <button type="button" class="close" aria-label="Close search">esc</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by tag" hidden></div>
+      <p class="sr" role="status" id="count"></p>
+      <ul class="post-list">
       <li>
-        <span class="post-date">YYYY-MM-DD</span>
-        <a href="./posts/your-post.html">title</a>
-        <span class="post-tag pwn">pwn</span>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="./posts/sopro.html"><span class="edition">[EN]</span> How I trained Sopro to change the way it speaks</a>
+        <a class="tag" data-tag="AI" href="./index.html?tag=AI">#AI</a>
       </li>
-    -->
-  </ul>
-
-  <footer>
-    <p>davi-1337 &copy; 2026</p>
+      <li>
+        <time datetime="2026-12-13">13 Dec 2026</time>
+        <a class="post-link" lang="pt-BR" hreflang="pt-BR" href="./posts/sopro-ptbr.html"><span class="edition">[PT]</span> Como treinei o Sopro pra mudar o tom de voz</a>
+        <a class="tag" data-tag="AI" href="./index.html?tag=AI">#AI</a>
+      </li>
+      <li>
+        <time datetime="2026-11-07">07 Nov 2026</time>
+        <a class="post-link" href="./posts/castles-made-of-sand.html">Castles Made of Sand: How Browser Sandboxes Really Work (and Why They Crumble)</a>
+        <a class="tag" data-tag="browser" href="./index.html?tag=browser">#browser</a>
+      </li>
+      <li>
+        <time datetime="2026-10-17">17 Oct 2026</time>
+        <a class="post-link" href="./posts/attacking-firefox-wasm2c-sandbox.html">Attacking Firefox&#x27;s wasm2c Sandbox</a>
+        <a class="tag" data-tag="browser" href="./index.html?tag=browser">#browser</a>
+      </li>
+      <li>
+        <time datetime="2026-08-05">05 Aug 2026</time>
+        <a class="post-link" href="./posts/access-denied-nt-internals.html">Access Denied (NT Access Internals)</a>
+        <a class="tag" data-tag="windows" href="./index.html?tag=windows">#windows</a>
+      </li>
+      <li>
+        <time datetime="2026-07-12">12 Jul 2026</time>
+        <a class="post-link" href="./posts/origin-story-sop-internals.html">Origin Story (SOP Internals)</a>
+        <a class="tag" data-tag="web2" href="./index.html?tag=web2">#web2</a>
+      </li>
+      <li>
+        <time datetime="2026-07-01">01 Jul 2026</time>
+        <a class="post-link" href="./posts/sekai-ctf-2026-afc-0day.html">SEKAICTF 2026</a>
+        <a class="tag" data-tag="pwn" href="./index.html?tag=pwn">#pwn</a>
+      </li>
+      <li>
+        <time datetime="2026-06-11">11 Jun 2026</time>
+        <a class="post-link" href="./posts/out-of-tune-cve-2026-3540.html">Out of Tune (CVE-2026-3540)</a>
+        <a class="tag" data-tag="browser" href="./index.html?tag=browser">#browser</a>
+      </li>
+      <li>
+        <time datetime="2026-03-17">17 Mar 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="./posts/how-to-do-good-research-en.html"><span class="edition">[EN]</span> How to Do Good Research</a>
+        <a class="tag" data-tag="research" href="./index.html?tag=research">#research</a>
+      </li>
+      <li>
+        <time datetime="2026-03-17">17 Mar 2026</time>
+        <a class="post-link" lang="pt-BR" hreflang="pt-BR" href="./posts/how-to-do-good-research-ptbr.html"><span class="edition">[PT]</span> Como fazer uma boa Research</a>
+        <a class="tag" data-tag="research" href="./index.html?tag=research">#research</a>
+      </li>
+      <li>
+        <time datetime="2026-02-15">15 Feb 2026</time>
+        <a class="post-link" href="./posts/hello-world.html">hello world</a>
+        <a class="tag" data-tag="misc" href="./index.html?tag=misc">#misc</a>
+      </li>
+      </ul>
+      <p id="no-posts" hidden>no posts found. <button type="button">clear filters</button></p>
+    </section>
+  </main>
+  <footer class="bottom">
+    <a href="https://github.com/davi-1337/davi-1337.github.io">source</a>
+    <span>© 2026 davi-1337</span>
   </footer>
-
 </body>
 </html>

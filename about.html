@@ -1,86 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
   <title>about ~ davi-1337</title>
-  <link rel="icon" type="image/jpeg" href="./assets/images.jpeg">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-    .g { color: #00ff41; }
-
-    nav {
-      padding: 10px 0;
-      margin-bottom: 25px;
-      border-bottom: 1px solid #1a1a1a;
-      font-size: 13px;
-    }
-
-    nav a { margin-right: 20px; color: #666; }
-    nav a:hover, nav a.active { color: #00ff41; }
-
-    h1 {
-      color: #00ff41;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 20px;
-    }
-
-    .about p {
-      margin-bottom: 12px;
-      color: #888;
-    }
-
-    .about .line {
-      border-bottom: 1px solid #111;
-      margin: 20px 0;
-    }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 15px;
-      border-top: 1px solid #1a1a1a;
-      color: #333;
-      font-size: 12px;
-      text-align: center;
-    }
-  </style>
+  <meta name="description" content="About Davi, a student who writes about security research and machine learning.">
+  <link rel="alternate" hreflang="en" href="./about.html">
+  <link rel="alternate" hreflang="pt-BR" href="./pt/about.html">
+  <link rel="alternate" hreflang="x-default" href="./about.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
 </head>
 <body>
-
-  <nav>
-    <a href="index.html"><span class="g">[~]</span> home</a>
-    <a href="about.html" class="active"><span class="g">[~]</span> about</a>
-  </nav>
-
-  <h1>> about</h1>
-
-  <div class="about">
-    <p>i'm <span class="g">davi</span>. i break things on the internet.</p>
-    <p>i'm a student and a hacker.</p>
-    <p>this blog is where i drop writeups and research.</p>
-    <div class="line"></div>
-  </div>
-
-  <footer>
-    <p><a href="index.html">&lt;- home</a> // davi-1337 &copy; 2026</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="./index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="./index.html">blog</a>
+      <a href="./ai.html">AI</a>
+      <a href="./about.html" aria-current="page">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="./about.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="./pt/about.html" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="about narrow">
+    <button type="button" class="avatar" disabled title="Switch photo" aria-label="Switch photo">
+      <img class="photo" src="./assets/perfil/davi.png" width="132" height="132" alt="Davi at his laptop">
+      <img class="pin" src="./assets/perfil/smiley.png" width="40" height="40" alt="">
+    </button>
+    <h1>about me<span class="lime">.</span></h1>
+    <p>hi, i'm davi. i go by <a href="https://github.com/davi-1337">davi-1337</a> or <strong>bolabola</strong> online. i'm a student and a hacker.</p>
+    <p>i like figuring out how things work. usually that means breaking something, finding out why it broke and writing it down <a href="./index.html">here</a>.</p>
+    <p>if you're new here, i'd start with <a href="./posts/how-to-do-good-research-en.html">how i do research</a>. i also keep my <a href="https://davi1337.gitbook.io/">CTF writeups</a> and <a href="./ai.html">machine learning experiments</a> online.</p>
+  </main>
+  <footer class="bottom">
+    <a href="./index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
   </footer>
-
 </body>
 </html>

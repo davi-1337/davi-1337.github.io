@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>AI ~ davi-1337</title>
+  <meta name="description" content="Meus experimentos com modelos de voz, com código e áudios para ouvir.">
+  <link rel="alternate" hreflang="en" href="../ai.html">
+  <link rel="alternate" hreflang="pt-BR" href="../pt/ai.html">
+  <link rel="alternate" hreflang="x-default" href="../ai.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../assets/sopro/player.css">
+  <script defer src="../assets/sopro/player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="../pt/index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../pt/index.html">blog</a>
+      <a href="../pt/ai.html" aria-current="page">AI</a>
+      <a href="../pt/about.html">sobre</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Idioma">
+      <a lang="en" hreflang="en" href="../ai.html" aria-label="English" title="English"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../pt/ai.html" aria-label="Português" title="Português do Brasil" aria-current="true"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow lab">
+    <h1><span class="lime">#</span>AI</h1>
+    <p>um cantinho pros meus experimentos com machine learning.</p>
+    <h2>Sopro</h2>
+    <p>treinei uma rede pra mexer no ritmo e na entonação de uma voz em português. escrevi sobre isso <a href="#posts">em inglês e em português</a>. aqui dá pra ouvir outro experimento do projeto, a Luma no modo Conversa. põe o fone e dá play :)</p>
+    <div class="recordings">
+      <section>
+        <h3>empolgada</h3>
+        <p>“Passou! Caramba, a gente passou na primeira tentativa!”</p>
+        <audio controls preload="none" aria-label="Luma empolgada" src="../assets/sopro/audio/luma-empolgada.wav"></audio>
+      </section>
+      <section>
+        <h3>triste</h3>
+        <p>“Eu ia guardar um pedaço pra ela. Esqueci que ela não vem mais.”</p>
+        <audio controls preload="none" aria-label="Luma triste" src="../assets/sopro/audio/luma-triste.wav"></audio>
+      </section>
+    </div>
+    <p class="note">áudios sintéticos do VoxCPM2. os textos acima são o que eu mandei pro modelo.</p>
+    <p class="links"><a href="https://github.com/davi-1337/sopro">código ↗</a> <a href="https://huggingface.co/davim0/Sopro-PTBR">modelo compacto ↗</a> <a href="https://github.com/davi-1337/sopro/blob/main/paper/sopro.pdf">paper ↗</a></p>
+    <h2 id="posts">posts</h2>
+    <ul class="post-list">
+      <li>
+        <time datetime="2026-12-13">13 dez 2026</time>
+        <a class="post-link" lang="en" hreflang="en" href="../posts/sopro.html"><span class="edition">[EN]</span> How I trained Sopro to change the way it speaks</a>
+        <a class="tag" data-tag="AI" href="./index.html?tag=AI">#AI</a>
+      </li>
+      <li>
+        <time datetime="2026-12-13">13 dez 2026</time>
+        <a class="post-link" lang="pt-BR" hreflang="pt-BR" href="../posts/sopro-ptbr.html"><span class="edition">[PT]</span> Como treinei o Sopro pra mudar o tom de voz</a>
+        <a class="tag" data-tag="AI" href="./index.html?tag=AI">#AI</a>
+      </li>
+    </ul>
+  </main>
+  <footer class="bottom">
+    <a href="../pt/index.html">todos os posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
+</body>
+</html>

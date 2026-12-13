@@ -1,145 +1,37 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>attacking firefox's wasm2c sandbox ~ davi-1337</title>
-<link href="../assets/images.jpeg" rel="icon" type="image/jpeg"/>
-<style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-    .g { color: #00ff41; }
-
-    nav {
-      padding: 10px 0;
-      margin-bottom: 25px;
-      border-bottom: 1px solid #1a1a1a;
-      font-size: 13px;
-    }
-
-    nav a { margin-right: 20px; color: #666; }
-    nav a:hover { color: #00ff41; }
-
-    .post-header {
-      margin-bottom: 30px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 15px;
-    }
-
-    .post-header h1 {
-      color: #00ff41;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    .post-meta { color: #444; font-size: 12px; }
-
-    .post-content h2 {
-      color: #00ff41;
-      font-size: 16px;
-      font-weight: normal;
-      margin: 25px 0 10px 0;
-    }
-
-    .post-content p { margin-bottom: 12px; }
-    .post-content ul { margin: 10px 0 10px 20px; }
-    .post-content li { margin-bottom: 5px; }
-    .post-content img { max-width: 100%; border: 1px solid #1a1a1a; margin: 15px 0; }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 15px;
-      border-top: 1px solid #1a1a1a;
-      color: #333;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .post-content h3 {
-      color: #00ff41;
-      font-size: 15px;
-      font-weight: normal;
-      margin: 20px 0 10px 0;
-    }
-
-    .post-content ol { margin: 10px 0 10px 25px; }
-    .post-content blockquote {
-      border-left: 2px solid #00ff41;
-      margin: 15px 0;
-      padding-left: 12px;
-      color: #888;
-    }
-
-    .post-content hr {
-      border: 0;
-      border-top: 1px solid #1a1a1a;
-      margin: 25px 0;
-    }
-
-    .post-content code {
-      color: #00ff41;
-      background: #111;
-      padding: 1px 4px;
-    }
-
-    .post-content pre {
-      background: #111;
-      border: 1px solid #1a1a1a;
-      padding: 12px;
-      overflow-x: auto;
-      margin: 15px 0;
-    }
-
-    .post-content pre code {
-      background: transparent;
-      padding: 0;
-      color: #b0b0b0;
-    }
-
-    .post-content table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 15px 0;
-      font-size: 13px;
-    }
-
-    .post-content th, .post-content td {
-      border: 1px solid #1a1a1a;
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .post-content th { color: #00ff41; font-weight: normal; }
-
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Attacking Firefox&#x27;s wasm2c Sandbox ~ davi-1337</title>
+  <meta name="description" content="Attacking Firefox&#x27;s wasm2c Sandbox · davi-1337">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
 </head>
-<body>
-<nav>
-<a href="../index.html"><span class="g">[~]</span> home</a>
-<a href="../about.html"><span class="g">[~]</span> about</a>
-</nav>
-<div class="post-header">
-<h1>&gt; Attacking Firefox's wasm2c Sandbox</h1>
-<p class="post-meta">2026-10-17 // davi-1337</p>
-</div>
+<body data-original="en">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../index.html" aria-current="location">blog</a>
+      <a href="../ai.html">AI</a>
+      <a href="../about.html">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="../posts/attacking-firefox-wasm2c-sandbox.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/attacking-firefox-wasm2c-sandbox.html?lang=pt" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta"><time datetime="2026-10-17">17 Oct 2026</time> <a class="tag" data-tag="browser" href="../index.html?tag=browser">#browser</a></div>
+        <h1>Attacking Firefox&#x27;s wasm2c Sandbox</h1>
+      </header>
 <div class="post-content">
 <blockquote>
 <p>In early September, I finally took some time to look into and understand <a href="https://rlbox.dev/">RLBox</a> (roughly speaking, a WASM "sandbox" for external libraries). And this blog post can help you understand. and perhaps even exploit. a bug that fits this scenario.</p>
@@ -251,14 +143,14 @@ Like Thunderbird.</p>
 <p>Did you see it? A memory-corruption bug inside the sandbox doesn't need to touch any host memory to cause damage. <strong>It just needs to change one number.</strong></p>
 <p>To test this, I wrote a small parser library with two callbacks that have the <strong>same signature</strong> but live in very different privilege domains:</p>
 <ul>
-<li><p><code>read_table</code> : serves boring font-table data, handles 0–3</p>
+<li><p><code>read_table</code> : serves boring font-table data, handles 0 to 3</p>
 </li>
 <li><p><code>read_dict</code> : can reach a <strong>host-private</strong> dictionary blob</p>
 </li>
 </ul>
 <pre><code class="language-plaintext">registered slots: alloc=1 free=2 read_table=3 read_dict=4
 </code></pre>
-<p>The library stores which slot it should use in its own memory — sandbox memory. Memory the bug can write to. So: one controlled byte write, and the stored selector goes from 3 to 4:</p>
+<p>The library stores which slot it should use in its own memory, sandbox memory. Memory the bug can write to. So: one controlled byte write, and the stored selector goes from 3 to 4:</p>
 <pre><code class="language-plaintext">baseline:  [read_table] handle 0 -&gt; 'table:cmap'
 forgery:   stored callback slot is now 4
            [read_dict] served handle 4 (56 bytes); read_table hits=0 read_dict hits=1
@@ -280,8 +172,11 @@ forgery:   stored callback slot is now 4
 <p><em>"Every sandbox is a promise. And a promise, like a pointer, is only as trustworthy as whatever checks it."</em></p>
 </blockquote>
 </div>
-<footer>
-<p><a href="../index.html">&lt;- home</a> // davi-1337 © 2026</p>
-</footer>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
 </body>
 </html>

@@ -1,137 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>access denied (nt access internals) ~ davi-1337</title>
-<link href="../assets/images.jpeg" rel="icon" type="image/jpeg"/>
-<style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-    .g { color: #00ff41; }
-
-    nav {
-      padding: 10px 0;
-      margin-bottom: 25px;
-      border-bottom: 1px solid #1a1a1a;
-      font-size: 13px;
-    }
-
-    nav a { margin-right: 20px; color: #666; }
-    nav a:hover { color: #00ff41; }
-
-    .post-header {
-      margin-bottom: 30px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 15px;
-    }
-
-    .post-header h1 {
-      color: #00ff41;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    .post-meta { color: #444; font-size: 12px; }
-
-    .post-tag {
-      font-size: 11px;
-      padding: 1px 6px;
-      border: 1px solid #222;
-      margin-left: 8px;
-    }
-    .post-tag.win { border-color: #f59e0b; color: #f59e0b; }
-
-    .post-content h2 {
-      color: #00ff41;
-      font-size: 16px;
-      font-weight: normal;
-      margin: 25px 0 10px 0;
-    }
-
-    .post-content h3 {
-      color: #00ff41;
-      font-size: 15px;
-      font-weight: normal;
-      margin: 20px 0 10px 0;
-    }
-
-    .post-content p { margin-bottom: 12px; }
-    .post-content ul { margin: 10px 0 10px 20px; }
-    .post-content ol { margin: 10px 0 10px 25px; }
-    .post-content li { margin-bottom: 5px; }
-    .post-content img { max-width: 100%; border: 1px solid #1a1a1a; margin: 15px 0; }
-
-    .post-content blockquote {
-      border-left: 2px solid #00ff41;
-      margin: 15px 0;
-      padding-left: 12px;
-      color: #888;
-    }
-
-    .post-content hr {
-      border: 0;
-      border-top: 1px solid #1a1a1a;
-      margin: 25px 0;
-    }
-
-    .post-content code {
-      color: #00ff41;
-      background: #111;
-      padding: 1px 4px;
-    }
-
-    .post-content pre {
-      background: #111;
-      border: 1px solid #1a1a1a;
-      padding: 12px;
-      overflow-x: auto;
-      margin: 15px 0;
-    }
-
-    .post-content pre code {
-      background: transparent;
-      padding: 0;
-      color: #b0b0b0;
-    }
-
-    .post-content pre .src {
-      color: #555;
-      display: block;
-      margin-bottom: 8px;
-      font-size: 12px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 6px;
-    }
-    .post-content pre .src a { color: #666; }
-    .post-content pre .src a:hover { color: #00ff41; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Access Denied (NT Access Internals) ~ davi-1337</title>
+  <meta name="description" content="Access Denied (NT Access Internals) · davi-1337">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
 </head>
-<body>
-<nav>
-<a href="../index.html"><span class="g">[~]</span> home</a>
-<a href="../about.html"><span class="g">[~]</span> about</a>
-</nav>
-<div class="post-header">
-<h1>&gt; Access Denied (NT Access Internals)</h1>
-<p class="post-meta">2026-08-05 // davi-1337 <span class="post-tag win">windows</span></p>
-</div>
+<body data-original="en">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../index.html" aria-current="location">blog</a>
+      <a href="../ai.html">AI</a>
+      <a href="../about.html">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="../posts/access-denied-nt-internals.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/access-denied-nt-internals.html?lang=pt" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta"><time datetime="2026-08-05">05 Aug 2026</time> <a class="tag" data-tag="windows" href="../index.html?tag=windows">#windows</a></div>
+        <h1>Access Denied (NT Access Internals)</h1>
+      </header>
 <div class="post-content">
 
 <blockquote>
@@ -191,8 +91,8 @@
 <p>Just like the SOP had two layers that had to agree (<code>url::Origin</code> and <code>blink::SecurityOrigin</code>), the NT access path has two layers, and they are completely independent:</p>
 
 <ol>
-<li><strong>Name resolution</strong> — turning a string into an object. This is the <strong>Object Manager</strong>'s job: <code>ObpLookupObjectName</code>. It walks a namespace, follows symbolic links, and eventually hands off to a device driver.</li>
-<li><strong>Access checking</strong> — turning a token plus a security descriptor into a granted access mask. This is the <strong>Security Reference Monitor</strong>'s job: <code>SeAccessCheck</code>.</li>
+<li><strong>Name resolution</strong> · turning a string into an object. This is the <strong>Object Manager</strong>'s job: <code>ObpLookupObjectName</code>. It walks a namespace, follows symbolic links, and eventually hands off to a device driver.</li>
+<li><strong>Access checking</strong> · turning a token plus a security descriptor into a granted access mask. This is the <strong>Security Reference Monitor</strong>'s job: <code>SeAccessCheck</code>.</li>
 </ol>
 
 <p>And here's the punchline of this whole blog post, so I'll say it early:</p>
@@ -648,22 +548,25 @@ if (IsPathSafe(userSuppliedPath))          // (1) decision made on a STRING
 
 <h2>References</h2>
 <ul>
-<li><a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/4f1bbcbb-814a-4c70-a11e-2a5b8779a6f9">MS-DTYP 2.5.3.2</a> — the Access Check algorithm pseudocode, straight from Microsoft</li>
-<li><a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/ae69a089-473d-4c23-bf3d-7a12a9d11123">MS-DTYP 2.5.3.1.1</a> — the MandatoryIntegrityCheck algorithm pseudocode</li>
-<li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-object-manager">MSDN — Windows Kernel-Mode Object Manager</a> — objects, types, the namespace</li>
-<li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-points">MSDN — Reparse Points</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions">Hard Links and Junctions</a></li>
-<li><a href="https://learn.microsoft.com/en-us/archive/blogs/jeremykuhne/dos-to-nt-a-paths-journey">Jeremy Kuhne — DOS to NT: A Path's Journey</a></li>
-<li><a href="https://learn.microsoft.com/en-us/archive/blogs/jeremykuhne/path-normalization">Jeremy Kuhne — Path Normalization</a></li>
-<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-mask">MSDN — ACCESS_MASK format</a></li>
-<li><a href="https://csandker.io/2018/06/14/AWindowsAuthorizationGuide.html">csandker — A Windows Authorization Guide</a></li>
-<li><a href="https://www.tiraniddo.dev/">James Forshaw — Tyranid's Lair</a>, and <a href="https://github.com/googleprojectzero/symboliclink-testing-tools">symboliclink-testing-tools</a></li>
-<li><a href="https://googleprojectzero.blogspot.com/2015/08/windows-10hh-symbolic-link-mitigations.html">Project Zero — Windows 10 Symbolic Link Mitigations</a></li>
-<li><a href="https://github.com/hfiref0x/WinObjEx64">WinObjEx64</a> — browse the NT object namespace yourself, do this, it's fun</li>
+<li><a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/4f1bbcbb-814a-4c70-a11e-2a5b8779a6f9">MS-DTYP 2.5.3.2</a> · the Access Check algorithm pseudocode, straight from Microsoft</li>
+<li><a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/ae69a089-473d-4c23-bf3d-7a12a9d11123">MS-DTYP 2.5.3.1.1</a> · the MandatoryIntegrityCheck algorithm pseudocode</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-object-manager">MSDN · Windows Kernel-Mode Object Manager</a> · objects, types, the namespace</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-points">MSDN · Reparse Points</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions">Hard Links and Junctions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/archive/blogs/jeremykuhne/dos-to-nt-a-paths-journey">Jeremy Kuhne · DOS to NT: A Path's Journey</a></li>
+<li><a href="https://learn.microsoft.com/en-us/archive/blogs/jeremykuhne/path-normalization">Jeremy Kuhne · Path Normalization</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-mask">MSDN · ACCESS_MASK format</a></li>
+<li><a href="https://csandker.io/2018/06/14/AWindowsAuthorizationGuide.html">csandker · A Windows Authorization Guide</a></li>
+<li><a href="https://www.tiraniddo.dev/">James Forshaw · Tyranid's Lair</a>, and <a href="https://github.com/googleprojectzero/symboliclink-testing-tools">symboliclink-testing-tools</a></li>
+<li><a href="https://googleprojectzero.blogspot.com/2015/08/windows-10hh-symbolic-link-mitigations.html">Project Zero · Windows 10 Symbolic Link Mitigations</a></li>
+<li><a href="https://github.com/hfiref0x/WinObjEx64">WinObjEx64</a> · browse the NT object namespace yourself, do this, it's fun</li>
 </ul>
 
 </div>
-<footer>
-<p><a href="../index.html">&lt;- home</a> // davi-1337 © 2026</p>
-</footer>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
 </body>
 </html>

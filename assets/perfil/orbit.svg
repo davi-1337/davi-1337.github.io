@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 228" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .glint { animation: glow 4s ease-in-out infinite alternate }
+      .late { animation-delay: -3s }
+      .drift { animation: drift 8s ease-in-out infinite alternate }
+      @keyframes glow { from { opacity: .4 } to { opacity: 1 } }
+      @keyframes drift { to { transform: translate(4px,-4px) } }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#0b0d0c" d="M0 0h2v2H0zm2 2h2v2H2z"/>
+    </pattern>
+    <path id="star" fill="currentColor" d="M-1-9h2v5h1v2h2v1h4v2H4v1H2v2H1v5h-2V4h-1V2h-2V1h-4v-2h4v-1h2v-2h1z"/>
+    <path id="fleck" fill="currentColor" d="M-1-3h2v2h2v2H1v2h-2V1h-2v-2h2z"/>
+    <linearGradient id="trail">
+      <stop stop-color="#a4f7c7"/>
+      <stop offset=".62" stop-color="#aff767" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#b9ff94"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#7dc982" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#489460" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="180" cy="114" rx="152" ry="113" fill="url(#aura)"/>
+  <g stroke-width="1">
+    <ellipse cx="180" cy="114" rx="149" ry="45" transform="rotate(-22 180 114)" stroke="url(#trail)" opacity=".74"/>
+    <ellipse cx="180" cy="114" rx="135" ry="76" transform="rotate(23 180 114)" stroke="#bbbeff" opacity=".52" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <ellipse cx="180" cy="114" rx="118" ry="102" transform="rotate(-34 180 114)" stroke="#96e0aa" opacity=".22" stroke-dasharray="3 6"/>
+  </g>
+  <g fill="#a8dac4" opacity=".65">
+    <path d="M22 110h2v2h-2zM72 77h2v2h-2zM118 21h2v2h-2zM39 61h1v1h-1zM3 135h2v2H3zM18 175h1v1h-1zM7 85h1v1H7zM76 124h2v2h-2zM125 208h2v2h-2zM213 191h2v2h-2zM291 196h2v2h-2zM268 128h2v2h-2zM318 101h2v2h-2zM297 21h2v2h-2zM212 15h1v1h-1zM269 25h1v1h-1zM26 139h1v1h-1zM66 202h1v1h-1zM190 214h2v2h-2zM315 139h1v1h-1zM288 112h1v1h-1zM49 102h1v1h-1zM242 30h2v2h-2z"/>
+  </g>
+  <g color="#aef56a">
+    <use href="#star" x="86" y="49"/>
+    <use href="#star" x="290" y="136" class="glint late"/>
+    <use href="#fleck" x="272" y="103"/>
+    <use href="#fleck" x="172" y="26"/>
+  </g>
+  <g color="#ded4ff">
+    <use href="#star" x="266" y="45" class="glint"/>
+    <use href="#fleck" x="94" y="98"/>
+    <use href="#fleck" x="58" y="184"/>
+    <use href="#fleck" x="307" y="78"/>
+  </g>
+  <g color="#8ee7d7">
+    <use href="#fleck" x="102" y="37"/>
+    <use href="#star" x="103" y="182" class="glint"/>
+    <use href="#fleck" x="165" y="201"/>
+    <use href="#fleck" x="38" y="87" class="glint late"/>
+  </g>
+  <g class="drift">
+    <g transform="translate(55 146) rotate(-28)">
+      <ellipse rx="29" ry="6" stroke="#bdb3fa" stroke-width="1.5"/>
+      <circle r="16" fill="#0b0d0c"/>
+      <circle r="15" fill="#bab0fc"/>
+      <path d="M0-15A15 15 0 1 1-14 5Q8 9 0-15" fill="url(#dots)"/>
+      <path d="M5-14A15 15 0 0 1-7 13Q16 13 5-14" fill="#0b0d0c"/>
+      <path d="M-29 0a29 6 0 0 0 58 0" stroke="#0b0d0c" stroke-width="4"/>
+      <path d="M-29 0a29 6 0 0 0 58 0" stroke="#e3ddff" stroke-width="1.7"/>
+    </g>
+  </g>
+</svg>

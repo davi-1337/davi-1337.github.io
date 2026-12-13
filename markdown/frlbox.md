@@ -126,7 +126,7 @@ Did you see it? A memory-corruption bug inside the sandbox doesn't need to touch
 
 To test this, I wrote a small parser library with two callbacks that have the **same signature** but live in very different privilege domains:
 
-*   `read_table` : serves boring font-table data, handles 0–3
+*   `read_table` : serves boring font-table data, handles 0 to 3
     
 *   `read_dict` : can reach a **host-private** dictionary blob
     
@@ -135,7 +135,7 @@ To test this, I wrote a small parser library with two callbacks that have the **
 registered slots: alloc=1 free=2 read_table=3 read_dict=4
 ```
 
-The library stores which slot it should use in its own memory — sandbox memory. Memory the bug can write to. So: one controlled byte write, and the stored selector goes from 3 to 4:
+The library stores which slot it should use in its own memory, sandbox memory. Memory the bug can write to. So: one controlled byte write, and the stored selector goes from 3 to 4:
 
 ```plaintext
 baseline:  [read_table] handle 0 -> 'table:cmap'

@@ -1,137 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>sekaictf 2026 - the client was the target (afc 0day) ~ davi-1337</title>
-<link href="../assets/images.jpeg" rel="icon" type="image/jpeg"/>
-<style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-    .g { color: #00ff41; }
-
-    nav {
-      padding: 10px 0;
-      margin-bottom: 25px;
-      border-bottom: 1px solid #1a1a1a;
-      font-size: 13px;
-    }
-
-    nav a { margin-right: 20px; color: #666; }
-    nav a:hover { color: #00ff41; }
-
-    .post-header {
-      margin-bottom: 30px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 15px;
-    }
-
-    .post-header h1 {
-      color: #00ff41;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    .post-meta { color: #444; font-size: 12px; }
-
-    .post-tag {
-      font-size: 11px;
-      padding: 1px 6px;
-      border: 1px solid #222;
-      margin-left: 8px;
-    }
-    .post-tag.pwn { border-color: #ef4444; color: #ef4444; }
-
-    .post-content h2 {
-      color: #00ff41;
-      font-size: 16px;
-      font-weight: normal;
-      margin: 25px 0 10px 0;
-    }
-
-    .post-content h3 {
-      color: #00ff41;
-      font-size: 15px;
-      font-weight: normal;
-      margin: 20px 0 10px 0;
-    }
-
-    .post-content p { margin-bottom: 12px; }
-    .post-content ul { margin: 10px 0 10px 20px; }
-    .post-content ol { margin: 10px 0 10px 25px; }
-    .post-content li { margin-bottom: 5px; }
-    .post-content img { max-width: 100%; border: 1px solid #1a1a1a; margin: 15px 0; }
-
-    .post-content blockquote {
-      border-left: 2px solid #00ff41;
-      margin: 15px 0;
-      padding-left: 12px;
-      color: #888;
-    }
-
-    .post-content hr {
-      border: 0;
-      border-top: 1px solid #1a1a1a;
-      margin: 25px 0;
-    }
-
-    .post-content code {
-      color: #00ff41;
-      background: #111;
-      padding: 1px 4px;
-    }
-
-    .post-content pre {
-      background: #111;
-      border: 1px solid #1a1a1a;
-      padding: 12px;
-      overflow-x: auto;
-      margin: 15px 0;
-    }
-
-    .post-content pre code {
-      background: transparent;
-      padding: 0;
-      color: #b0b0b0;
-    }
-
-    .post-content pre .src {
-      color: #555;
-      display: block;
-      margin-bottom: 8px;
-      font-size: 12px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 6px;
-    }
-    .post-content pre .src a { color: #666; }
-    .post-content pre .src a:hover { color: #00ff41; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>SEKAICTF 2026 - The Client Was The Target (AFC 0day) ~ davi-1337</title>
+  <meta name="description" content="SEKAICTF 2026 - The Client Was The Target (AFC 0day) · davi-1337">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
 </head>
-<body>
-<nav>
-<a href="../index.html"><span class="g">[~]</span> home</a>
-<a href="../about.html"><span class="g">[~]</span> about</a>
-</nav>
-<div class="post-header">
-<h1>&gt; SEKAICTF 2026 - The Client Was The Target (AFC 0day)</h1>
-<p class="post-meta">2026-07-01 // davi-1337 <span class="post-tag pwn">pwn</span></p>
-</div>
+<body data-original="en">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../index.html" aria-current="location">blog</a>
+      <a href="../ai.html">AI</a>
+      <a href="../about.html">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="../posts/sekai-ctf-2026-afc-0day.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/sekai-ctf-2026-afc-0day.html?lang=pt" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta"><time datetime="2026-07-01">01 Jul 2026</time> <a class="tag" data-tag="pwn" href="../index.html?tag=pwn">#pwn</a></div>
+        <h1>SEKAICTF 2026 - The Client Was The Target (AFC 0day)</h1>
+      </header>
 <div class="post-content">
 
 <blockquote>
@@ -151,12 +51,12 @@
 <p>Before touching any heap, here's the stuff that shipped with the challenge and what each piece does:</p>
 
 <ul>
-<li><code>src/afc_list.c</code> — an interactive wrapper around the real <code>libimobiledevice</code> AFC API. This is just the driver, the bug is not here.</li>
-<li><code>afc_list</code> — the main binary, compiled without PIE (remember this).</li>
-<li><code>libc.so.6</code> — glibc 2.31, provided. (Also remember this.)</li>
-<li><code>Dockerfile</code> — Ubuntu 20.04 environment, installs <code>readflag</code>.</li>
-<li><code>hook.sh</code> — patches the nsjail config to allow SUID and <strong>disable ASLR</strong>. (Definitely remember this one.)</li>
-<li><code>xpl1.py</code> — my final exploit.</li>
+<li><code>src/afc_list.c</code> · an interactive wrapper around the real <code>libimobiledevice</code> AFC API. This is just the driver, the bug is not here.</li>
+<li><code>afc_list</code> · the main binary, compiled without PIE (remember this).</li>
+<li><code>libc.so.6</code> · glibc 2.31, provided. (Also remember this.)</li>
+<li><code>Dockerfile</code> · Ubuntu 20.04 environment, installs <code>readflag</code>.</li>
+<li><code>hook.sh</code> · patches the nsjail config to allow SUID and <strong>disable ASLR</strong>. (Definitely remember this one.)</li>
+<li><code>xpl1.py</code> · my final exploit.</li>
 </ul>
 
 <p>First thing I always do, <code>checksec</code>:</p>
@@ -172,8 +72,8 @@ IBT:        Enabled</code></pre>
 <p>Two lines here are the entire exploit strategy, and everything else is noise:</p>
 
 <ul>
-<li><strong><code>Partial RELRO</code></strong> — <code>.got.plt</code> is writable. If I can write one pointer anywhere, I want to write it <em>there</em>.</li>
-<li><strong><code>No PIE</code></strong> — <code>free@got</code> lives at a fixed address. No leak needed to find my target.</li>
+<li><strong><code>Partial RELRO</code></strong> · <code>.got.plt</code> is writable. If I can write one pointer anywhere, I want to write it <em>there</em>.</li>
+<li><strong><code>No PIE</code></strong> · <code>free@got</code> lives at a fixed address. No leak needed to find my target.</li>
 </ul>
 
 <p>And then the jail hook, which is the part that made me smile:</p>
@@ -407,9 +307,9 @@ afc&gt;</code></pre>
 <p>The exploit stands on three environment properties, and it's worth being honest about how much each one is carrying:</p>
 
 <ul>
-<li><strong>glibc 2.31, no safe-linking</strong> — I can write a raw pointer into a tcache <code>fd</code>. On 2.32+ I'd need a heap leak first to compute the mangled value.</li>
-<li><strong>ASLR disabled by the nsjail hook</strong> — <code>system()</code> is at a known address. Otherwise I'd need a libc leak before I could write anything useful, and I'd have to build a second primitive just to get it.</li>
-<li><strong>Partial RELRO</strong> — <code>.got.plt</code> is writable. With Full RELRO the entire GOT-overwrite route is dead and I'd be hunting for hooks or <code>exit</code> handlers instead.</li>
+<li><strong>glibc 2.31, no safe-linking</strong> · I can write a raw pointer into a tcache <code>fd</code>. On 2.32+ I'd need a heap leak first to compute the mangled value.</li>
+<li><strong>ASLR disabled by the nsjail hook</strong> · <code>system()</code> is at a known address. Otherwise I'd need a libc leak before I could write anything useful, and I'd have to build a second primitive just to get it.</li>
+<li><strong>Partial RELRO</strong> · <code>.got.plt</code> is writable. With Full RELRO the entire GOT-overwrite route is dead and I'd be hunting for hooks or <code>exit</code> handlers instead.</li>
 </ul>
 
 <p>Take away any one of those and this becomes a much longer post. But the <em>bug</em> itself doesn't care about any of that, and that's the part I want to leave you with. The bug is just two length fields that were never checked against each other, because the code assumed the thing on the other end of the wire was a real iPhone being honest with it.</p>
@@ -424,16 +324,19 @@ afc&gt;</code></pre>
 
 <h2>References</h2>
 <ul>
-<li><a href="https://github.com/libimobiledevice/libimobiledevice">libimobiledevice</a> — the AFC client implementation</li>
-<li><a href="https://github.com/libimobiledevice/libimobiledevice/blob/master/src/afc.c">src/afc.c</a> — the AFC receive path with the two length fields</li>
-<li><a href="https://sourceware.org/git/?p=glibc.git;a=blob;f=malloc/malloc.c">glibc malloc.c</a> — tcache internals</li>
-<li><a href="https://research.checkpoint.com/2020/safe-linking-eliminating-a-seemingly-harmless-backward-edge/">Safe-Linking (Check Point)</a> — the mitigation glibc 2.31 doesn't have yet</li>
-<li><a href="https://github.com/google/nsjail">nsjail</a> — where <code>persona_addr_no_randomize</code> comes from</li>
+<li><a href="https://github.com/libimobiledevice/libimobiledevice">libimobiledevice</a> · the AFC client implementation</li>
+<li><a href="https://github.com/libimobiledevice/libimobiledevice/blob/master/src/afc.c">src/afc.c</a> · the AFC receive path with the two length fields</li>
+<li><a href="https://sourceware.org/git/?p=glibc.git;a=blob;f=malloc/malloc.c">glibc malloc.c</a> · tcache internals</li>
+<li><a href="https://research.checkpoint.com/2020/safe-linking-eliminating-a-seemingly-harmless-backward-edge/">Safe-Linking (Check Point)</a> · the mitigation glibc 2.31 doesn't have yet</li>
+<li><a href="https://github.com/google/nsjail">nsjail</a> · where <code>persona_addr_no_randomize</code> comes from</li>
 </ul>
 
 </div>
-<footer>
-<p><a href="../index.html">&lt;- home</a> // davi-1337 &copy; 2026</p>
-</footer>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
 </body>
 </html>

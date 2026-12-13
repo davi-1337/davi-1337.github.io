@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Como treinei o Sopro pra mudar o tom de voz ~ davi-1337</title>
+  <meta name="description" content="Como treinei um controlador de prosódia de 3.682 parâmetros pro Kokoro, testei o resultado em português e descobri por que o Bento falava triste e feliz do mesmo jeito.">
+  <link rel="alternate" hreflang="en" href="../posts/sopro.html">
+  <link rel="alternate" hreflang="pt-BR" href="../posts/sopro-ptbr.html">
+  <link rel="alternate" hreflang="x-default" href="../posts/sopro.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../assets/sopro/player.css">
+  <script defer src="../assets/sopro/player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="../pt/index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../pt/index.html" aria-current="location">blog</a>
+      <a href="../pt/ai.html">AI</a>
+      <a href="../pt/about.html">sobre</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Idioma">
+      <a lang="en" hreflang="en" href="../posts/sopro.html" aria-label="English" title="English"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/sopro-ptbr.html" aria-label="Português" title="Português do Brasil" aria-current="true"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta">
+          <time datetime="2026-12-13">13 dez 2026</time>
+          <a class="tag" data-tag="AI" href="../pt/ai.html">#AI</a>
+          <a href="#references">referências ↓</a>
+        </div>
+        <h1>Como treinei o Sopro pra mudar o tom de voz</h1>
+      </header>
+      <div class="post-content">
+        <p>Pedi pro meu modelo de voz falar “Eu achei que você não vinha” de duas formas diferentes. Em uma delas o cara tá feliz e na outra ele tá triste.</p>
+        <p>Pelo menos era pra ser assim hehehehe. Dá play nos dois e tenta adivinhar qual é a triste. Obviamente não vale abrir o devtools pra olhar o nome do arquivo.</p>
+        <section id="compare" aria-label="Teste de interpretação">
+          <div class="switches" hidden>
+            <fieldset>
+              <legend class="sr">Voz</legend>
+              <label><input class="sr" name="voice" value="bento" type="radio" checked><span>Bento</span></label>
+              <label><input class="sr" name="voice" value="luma" type="radio"><span>Luma</span></label>
+            </fieldset>
+            <fieldset>
+              <legend class="sr">Versão do ajuste</legend>
+              <label><input class="sr" name="version" value="antes" type="radio" checked><span>antes</span></label>
+              <label><input class="sr" name="version" value="depois" type="radio"><span>depois</span></label>
+            </fieldset>
+          </div>
+          <blockquote>“Eu achei que você não vinha.”</blockquote>
+          <div class="pair-line">A
+            <audio controls preload="none" aria-label="A" src="../assets/sopro/audio/bento-antes-alegre.wav"></audio>
+          </div>
+          <div class="pair-line">B
+            <audio controls preload="none" aria-label="B" src="../assets/sopro/audio/bento-antes-triste.wav"></audio>
+          </div>
+          <div class="guess" hidden>
+            <span>qual era a triste?</span>
+            <button type="button" value="A" aria-label="A era a triste">A</button>
+            <button type="button" value="B" aria-label="B era a triste">B</button>
+          </div>
+          <div class="answer" role="status"></div>
+          <div class="pitch-plot" hidden>
+            <div class="pitch-legend"><span></span><span></span></div>
+            <div class="pitch-grid" aria-hidden="true">
+              <span>300 Hz</span><span>200 Hz</span><span>100 Hz</span>
+              <svg viewBox="0 0 600 260" preserveAspectRatio="none" fill="none">
+                <path stroke="currentColor" stroke-opacity=".18" d="M0 20H600 M0 120H600 M0 220H600"/>
+                <path class="trace"/>
+                <path class="trace" stroke-dasharray="5 3"/>
+              </svg>
+              <span>0 s</span><span>1 s</span><span>2 s</span>
+            </div>
+            <p class="pitch-info"></p>
+            <p>As linhas mostram a altura da voz ao longo da frase. Onde o Praat não detectou F0, deixei um espaço.</p>
+          </div>
+          <noscript>
+            <p>A era alegre e B era triste. Ouça o Bento depois da mudança, <a href="../assets/sopro/audio/bento-depois-alegre.wav">alegre</a> e <a href="../assets/sopro/audio/bento-depois-triste.wav">triste</a>.</p>
+          </noscript>
+        </section>
+        <p>Agora troca de <strong>antes</strong> pra <strong>depois</strong> e escuta de novo. Se quiser, faz a mesma coisa com a Luma. A parte que me deixou meio puto foi que, com ela, já dava pra ouvir a diferença antes de eu arrumar o bug.</p>
+        <p>Esse é o Bento, uma das duas vozes que eu montei pro Sopro. Agora, como eu fui parar nisso?</p>
+
+        <h2>O que diabos aconteceu com esse blog?</h2>
+        <p>Faz mais ou menos um ano que eu venho estudando machine learning e AI no geral. Nas últimas quatro semanas, depois de assistir ao <a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a> do Andrej Karpathy, resolvi me aprofundar em <strong>ML engineering</strong>. Queria pegar um problema, montar o dataset, treinar uma rede e conseguir explicar o que mudou depois de colocar ela pra rodar.</p>
+        <p>Uma das coisas que eu achei mais daora no curso foi o <a href="https://github.com/karpathy/makemore">makemore</a>. Você começa contando quantas vezes uma letra aparece depois da outra e já consegue gerar uns nomes bem questionáveis kkkkkk. Aí você treina uma rede e tem como comparar os dois. Guarda essa ideia de ter alguma coisa bem simples pra comparar. Daqui a pouco você vai ver o trabalho que eu tive pra ganhar de uma média.</p>
+        <p>Resolvi brincar com <em>text to speech</em> em português. Pra exemplificar, imagina que seu amigo apareceu de surpresa no seu aniversário. Agora imagina que ele apareceu na sua casa pra buscar as últimas coisas dele depois de uma briga. Em ambos os casos você pode falar a frase ali de cima. Tenta ler em voz alta.</p>
+        <p>As palavras são idênticas. O tempo que você segura o “não”, a pausa e a entonação do “vinha” podem mudar completamente. Isso faz parte da <strong>prosódia</strong>. Dei o nome de <a href="https://github.com/davi-1337/sopro">Sopro</a> pro projeto.</p>
+
+        <h2>O que eu treinei, afinal?</h2>
+        <p>Se você abrir a figura 1 do <a href="https://arxiv.org/pdf/2006.04558#page=3">FastSpeech 2</a>, vai encontrar três bloquinhos que me interessavam bastante. Um prevê quanto tempo cada som vai durar, outro estima a altura da voz e o terceiro estima a energia. Dá pra mexer em cada uma dessas coisas antes de produzir o áudio.</p>
+        <p>Fui olhar o <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>. Ele já falava português e usava uma arquitetura derivada do <a href="https://arxiv.org/abs/2306.07691">StyleTTS 2</a>. No grafo que eu tinha em mãos dava pra seguir o caminho da frequência fundamental até os dois lugares que consumiam esse valor. Achei meu ponto de entrada hehehe.</p>
+        <p>Deixei os 82 milhões de parâmetros do Kokoro congelados. A minha ideia era ensinar uma rede bem menor a responder uma pergunta. <strong>Pra essa frase e essa voz, quanto eu preciso corrigir a duração e a curva de entonação que a base já vai produzir?</strong></p>
+        <p>Beleza. De onde eu tiro o gabarito?</p>
+
+        <h2>Subtraindo duas pessoas (mais ou menos)</h2>
+        <p>Peguei a parte em português brasileiro do <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>. Tenho uma pessoa lendo um texto e tenho o próprio texto. Mandei o Kokoro ler a mesma coisa com <code>pf_dora</code> ou <code>pm_alex</code> e fiquei com um par de áudios pra comparar.</p>
+        <p>Se eu simplesmente subtrair os dois WAVs, basta o cara ter começado a falar 200 ms mais tarde pra eu estar subtraindo o “você” de um pedaço do “achei”. Então eu extraí nove números de cada leitura.</p>
+        <figure>
+          <a href="../assets/sopro/treino.svg"><img src="../assets/sopro/treino.svg" width="786" height="580" alt="A mesma frase é lida por uma pessoa e pelo Kokoro. As diferenças de duração e F0 das leituras viram os alvos da rede de 3.682 parâmetros." loading="lazy"></a>
+          <figcaption>As ondas são ilustrativas. <a href="../assets/sopro/treino.excalidraw" download>baixar o desenho do Excalidraw ↓</a></figcaption>
+        </figure>
+        <p>O primeiro é sobre <strong>tempo</strong>. Se a pessoa levou 2,2 segundos e a base levou 2, quero alongar a fala em 10%. Usar uma razão resolve um problema bem besta. Errar 200 ms em “oi” e errar 200 ms numa frase de dez segundos são coisas absurdamente diferentes.</p>
+<pre><code>alvo_duracao = np.log(2.2 / 2.0)  <span class="comment"># 0.09531</span>
+np.exp(alvo_duracao)              <span class="comment"># 1.1</span></code></pre>
+        <p>Por que o log? Se eu inverter as duas leituras, o resultado passa a ser −0,09531. Mesma distância do zero, sinal trocado. Isso é bem conveniente pra uma rede que tem que aprender a encurtar e alongar frases.</p>
+        <p>Os outros oito números são sobre <strong>altura</strong>. Fala “aaaa” e vai deixando a voz mais aguda sem gritar. A frequência com que as suas pregas vocais vibram aumenta. Isso é o que eu tô tentando estimar quando falo de frequência fundamental, ou F0.</p>
+        <p>Usei o Praat, via <a href="https://parselmouth.readthedocs.io/">Parselmouth</a>, pra estimar a F0 a cada 10 ms. Medi a duração do primeiro ao último quadro com voz e dividi esse intervalo em oito janelas iguais. Nos pontos em que consegui medir a frequência, fiz essa conta aqui.</p>
+<pre><code>st = 12 * np.log2(f0 / np.median(f0))</code></pre>
+        <p>Ir de 100 pra 200 Hz equivale a subir 12 semitons. Ir de 150 pra 300 também. Agora eu consigo comparar a <em>variação</em> das duas vozes mesmo que uma seja naturalmente bem mais grave.</p>
+        <p>Peguei a mediana de cada janela (zero quando não tinha F0), limitei os valores a ±8 semitons e subtraí a média das oito posições. Fiz isso nos dois áudios. O alvo que sobrou foi <code>curva_humana - curva_kokoro</code>. Essa diferença é o que eu quero que a rede aprenda a prever. Dá pra fazer a conta antes do treino e guardar o resultado. Depois, pra gerar uma voz nova, eu já não preciso da gravação humana.</p>
+
+        <h2>Uma rede de 3.682 parâmetros</h2>
+        <p>Depois dos filtros de qualidade sobraram 2.672 gravações. Um detalhe bem importante do <a href="https://arxiv.org/abs/2205.12446">FLEURS</a> é que várias pessoas podem ler a mesma frase. Se eu der um shuffle nos arquivos e sair distribuindo, posso acabar testando a rede com o mesmo texto que ela viu durante o treino.</p>
+        <p>Separei as gravações pelo ID do texto dentro da partição de treino do FLEURS. IDs terminados em 0 vão pro teste, em 1 pra validação e o resto pro treino. Os três conjuntos ficaram assim.</p>
+        <table>
+          <thead><tr><th scope="col">Conjunto</th><th scope="col">Textos</th><th scope="col">Gravações</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Treino</th><td>1.136</td><td>2.155</td></tr>
+            <tr><th scope="row">Validação</th><td>138</td><td>262</td></tr>
+            <tr><th scope="row">Teste</th><td>135</td><td>255</td></tr>
+          </tbody>
+        </table>
+        <p>Na hora de gerar a voz, só tenho o texto e o nome de quem vai ler. Dividi os caracteres em oito pedaços e <a href="https://github.com/davi-1337/sopro/blob/main/sopro/prosody.py">extraí 15 atributos</a> por pedaço. Seis valem pra frase toda, como a voz e o tamanho do texto. Nove são locais, como a posição do pedaço, se tem vírgula e a proporção de vogais. Calculei a média e o desvio pra normalizar esses atributos usando só o treino.</p>
+        <p>Eu treino a rede em lotes de 64 frases. São 8 pedaços por frase e 15 números por pedaço. É daí que vem o <code>[64, 8, 15]</code> do input. Olha o caminho que esses números fazem <a href="https://github.com/davi-1337/sopro/blob/main/train/contour.py">dentro da rede</a>. Simplifiquei um pouco o código pra caber aqui.</p>
+<pre><code>h = tanh(x @ W0 + b0)             <span class="comment"># [64, 8, 32]</span>
+p = pad(h, ((0, 0), (1, 1), (0, 0)))
+ctx = concatenate(
+    [p[:, :-2], p[:, 1:-1], p[:, 2:]], axis=-1
+)                                  <span class="comment"># [64, 8, 96]</span>
+h = h + tanh(ctx @ W1 + b1)
+
+pitch = h @ Wp + bp                <span class="comment"># [64, 8, 1]</span>
+pitch = pitch - pitch.mean(axis=1, keepdims=True)
+tempo = h.mean(axis=1) @ Wd + bd   <span class="comment"># [64, 1]</span></code></pre>
+        <p>Imagina uma vírgula bem no início do quarto pedaço. Faz sentido ela influenciar como eu termino de falar o terceiro. Por isso junto três janelas de cada vez. A do meio enxerga o que veio antes e o que vem depois. E aquele <code>h +</code>? Eu somo o que a rede aprendeu com os vizinhos ao que ela já sabia sobre o pedaço sozinho. Essa soma é a conexão residual.</p>
+        <p>Uma saída ajusta a altura de cada pedaço. A outra usa a média dos oito pra ajustar a duração da frase inteira. Cada saída de uma camada tem um peso por entrada e mais um valor que é somado no fim, o <em>bias</em>. Somando tudo, dá <code>16×32 + 97×32 + 2×33 = 3.682</code>.</p>
+        <p>Agora olha com carinho pro <code>bp</code> ali em cima. O que acontece se eu somar 1 nele?</p>
+
+        <details class="experiment">
+          <summary>Eu fiz isso com o checkpoint do Sopro</summary>
+          <p>O mesmo bias é somado às oito posições. Na linha seguinte eu subtraio a média delas. Ou seja, <code>(p + 1) − média(p + 1) = p − média(p)</code>. Eu tenho um parâmetro ali que cancela na própria conta kkkkkk.</p>
+          <p>Pra conferir, rodei isso na raiz do projeto com os <a href="https://github.com/davi-1337/sopro/blob/main/docs/TRAINING.md">artefatos do treino</a>. A mudança fica só na memória.</p>
+<pre><code>import numpy as np
+from safetensors.numpy import load_file
+from sopro.prosody import predict
+
+w = load_file("runs/contour.safetensors")
+z = np.load("runs/corpus.npz")
+x = z["x"][z["group"] % 10 == 0]
+
+def curvas():
+    return np.stack([predict(r, w)[0] for r in x])
+
+antes = curvas()
+w["bp"] = w["bp"] + 1
+print(np.max(np.abs(curvas() - antes)))
+<span class="comment"># 4.7683716e-07</span></code></pre>
+          <p>Nas 255 entradas de teste, a maior diferença foi menor que um milionésimo de semitom. Sobrou o arredondamento de ponto flutuante. Os 3.682 são a contagem de parâmetros que o treino armazena. Dava pra tirar esse bias tranquilamente.</p>
+        </details>
+
+        <h2>Como eu sei se isso aprendeu alguma coisa?</h2>
+        <p>Quando o Karpathy implementa o micrograd, dá pra seguir a derivada de uma operação até os pesos lá no começo da rede. Vale fazer a mesma coisa aqui com a função de erro. O que acontece com o gradiente se o Praat errar feio a frequência?</p>
+        <p>Aqui eu tenho dois erros em escalas diferentes. Um erro de 0,2 no log da duração já é bem grande. Um erro de 0,2 semitom é pequeno. Dividi cada erro pela sua escala antes de calcular a loss.</p>
+<pre><code>def rho(e):
+    return sqrt(1 + e * e) - 1
+
+loss = 0.35 * mean(rho(erro_tempo / 0.2))
+loss += mean(rho(erro_curva / 3))</code></pre>
+        <p>Essa forma de calcular o erro se chama pseudo-Huber. Perto de zero ela parece uma parábola. Longe do zero ela fica quase uma reta. Derivando a função você chega em <code>e / sqrt(1 + e²)</code>. Mesmo que o estimador de F0 enlouqueça num trecho, a contribuição desse erro pra derivada de <code>rho</code> fica entre −1 e 1. As escalas e o peso 0,35 foram escolhas minhas.</p>
+        <p>Fiz o backprop com <code>mx.value_and_grad</code> e usei <a href="https://arxiv.org/abs/1711.05101">AdamW</a> pra atualizar os pesos, com taxa de aprendizado de 0,002 e <em>weight decay</em> de 0,01. Fui guardando os pesos da versão com o menor erro na validação. Cada volta pelos dados de treino é uma época. O melhor resultado veio na quinta. Depois de mais 12 sem melhora, parei.</p>
+        <p>Lembra da média? Peguei as correções de todas as frases de treino e tirei a média de cada uma das oito posições. Aí apliquei <strong>exatamente a mesma curva em todas as frases de teste</strong>. Comparei o erro absoluto médio, em semitons, na saída do preditor antes dos limites de inferência.</p>
+        <table>
+          <thead><tr><th scope="col">O que eu usei</th><th scope="col">Erro de contorno</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nenhuma correção</th><td>1,851</td></tr>
+            <tr><th scope="row">Uma curva fixa</th><td>1,666</td></tr>
+            <tr><th scope="row">Rede com texto e voz</th><td>1,632</td></tr>
+          </tbody>
+        </table>
+        <p>A diferença entre a rede e a média foi de <a href="https://github.com/davi-1337/sopro/blob/main/results/prosody.json">0,034 semitom</a>. Se eu tivesse mostrado só a primeira e a última linha, dava pra sair desse blogpost achando que a rede entendeu um monte de coisa sobre português. A maior parte do ganho já aparecia corrigindo um erro que a base repetia.</p>
+        <p>Tem um problema bem óbvio na minha representação. Um oitavo dos caracteres dificilmente ocupa um oitavo do áudio. Tenta falar “sim” e “siiiiiiiiim”. Eu gostaria de repetir esse teste alinhando o áudio por fonema e ver quanto dessa diferença muda.</p>
+
+        <h2>Tá, mas onde isso entra no Kokoro?</h2>
+        <p>Abri o grafo ONNX e procurei o nó <code>/encoder/F0_proj/Conv</code>. Renomeei a saída dele pra <code>sopro/raw_f0</code> e inseri uma multiplicação que devolve o nome original. Assim o sinal corrigido chega tanto na excitação quanto no decoder. O <a href="https://github.com/davi-1337/sopro/blob/main/train/export.py">código que muda o grafo</a> faz a conversão de semitons pra ganho e interpola os oito ganhos até o tamanho da sequência.</p>
+<pre><code>ganho = 2 ** (delta_semitons / 12)
+f0_final = f0_base * ganho_interpolado
+velocidade *= exp(clip(-0.7 * delta_tempo, -0.07, 0.07))</code></pre>
+        <p>O ganho é o número que multiplica a frequência. Se eu somar 12 semitons, por exemplo, a frequência dobra. Repara no sinal de menos da última linha. Se a pessoa demorou mais, eu quero <strong>diminuir</strong> a velocidade da base. Aplico isso antes de arredondar as durações. Testei forças de 0, 0,35, 0,7 e 1 na <a href="https://github.com/davi-1337/sopro/blob/main/results/calibration.json">validação</a>. O 0,7 ganhou nas duas vozes.</p>
+        <p>Também fiz uma <a href="https://github.com/davi-1337/sopro/blob/main/train/style.py">busca pelos vetores de estilo</a> da Luma e do Bento. Cada vetor tem 256 posições. Misturei quatro vozes da base, com um conjunto de pesos pros primeiros 128 canais e outro pros 128 restantes. Cada mistura usa pesos positivos ou nulos que somam 1. Assim eu podia mudar a mistura usada pra prosódia sem precisar mudar junto a do timbre.</p>
+        <p>Pra saber se a correção sobrevivia até o fim, gerei os WAVs e rodei o Praat de novo. Dos 135 textos de teste, 130 tinham até 210 caracteres e entraram nessa etapa. Agrupei por texto e categoria de voz e tirei a média das referências humanas dentro de cada grupo. Sobraram <a href="https://github.com/davi-1337/sopro/blob/main/results/paired.json">174 pares de resultados</a>.</p>
+        <table>
+          <thead><tr><th scope="col">Erro absoluto médio no áudio</th><th scope="col">Kokoro</th><th scope="col">Sopro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Contorno em semitons</th><td>1,795</td><td>1,674</td></tr>
+            <tr><th scope="row">Log da duração</th><td>0,259</td><td>0,173</td></tr>
+          </tbody>
+        </table>
+        <p>O contorno ficou mais próximo da referência em 103 dos 174 pares. A duração, em 142. Aqui eu troquei o banco de voz e liguei o controlador juntos. Pra isolar quanto cada um ajudou no áudio final, faltaria testar também a voz original com a rede e a voz nova sem a rede nesse mesmo conjunto.</p>
+
+        <h2>E por que o Bento não ficava triste?</h2>
+        <p>Se você prestou atenção no forward, deve ter percebido uma coisa. Quando eu centralizo as oito posições, eu jogo fora justamente a capacidade de subir ou descer a curva inteira. Então como diabos eu faço o Bento mudar de tom?</p>
+        <p>Tem um segundo ajuste que entra depois da rede. Usei o <a href="https://arxiv.org/abs/2601.15621">Qwen3-TTS</a> pra ler oito frases com seis intenções e duas vozes. São 96 leituras sintéticas. Comparando cada uma com a versão neutra da mesma frase, consigo extrair o formato de uma curva por intenção.</p>
+        <p>Pra alegria e tristeza, também usei as gravações do <a href="https://doi.org/10.5281/zenodo.5427549">emoUERJ</a>. Separei seis atores pra calibração e deixei dois de fora. Pra cada ator medi o deslocamento da F0 mediana em relação à própria fala neutra. Peguei a mediana dos três atores da calibração masculina e encontrei isso aqui.</p>
+<pre><code><span class="comment"># semitons em relação ao neutro</span>
+alegre = <span class="value">+10.10</span>
+triste = <span class="value">+2.35</span></code></pre>
+        <p>Sim, as duas ficaram acima do neutro. São três atores e as frases variam com a emoção. Não sai por aí falando que todo homem triste fala 2,35 semitons mais agudo pelo amor de deus kkkkkk.</p>
+        <p>Pra evitar um deslocamento absurdo eu tinha colocado um limite em cada valor. Olha a cagada que eu fiz. Arrasta o limite até 2.</p>
+        <div class="clip">
+          <pre><code>&gt;&gt;&gt; np.clip([10.10, 2.35], <span class="value" id="bound">-3, 3</span>)
+array([<span id="clipped">3.00, 2.35</span>])</code></pre>
+          <div hidden class="tweak">
+            <label for="limit">limite</label>
+            <input id="limit" type="range" min="0" max="11" step=".05" value="3">
+            <output for="limit">Δ 0,65 semitom</output>
+            <button type="button">reset</button>
+          </div>
+        </div>
+        <p>Com limite 2 os dois viram 2. Com o limite 3 que eu usava, a diferença original de 7,75 semitons cai pra <strong>0,65</strong>. Isso antes de misturar com o Qwen. Na Luma os valores eram +4,48 e −1,72. Mesmo com o limite, ainda sobrava bastante espaço entre eles.</p>
+        <p>Mudei a ordem da conta. Primeiro calculo quanto eu quero separar as duas leituras. Depois vejo quanto espaço sobra pra mover as duas juntas. Se eu quero 4 semitons de distância e só posso ir de −2,25 até +2,25, o centro pode andar no máximo 0,25 pra cada lado.</p>
+<pre><code><span class="comment"># H = medidas humanas, T = medidas do Qwen</span>
+gap = 0.7 * np.clip(H[0] - H[1], -5, 5)
+gap += 0.3 * (T[0] - T[1])
+metade = np.clip(gap / 2, -2, 2)
+folga = 2.25 - abs(metade)
+centro = np.clip(0.7 * H.mean() + 0.3 * T.mean(),
+                 -folga, folga)
+alegre, triste = centro + metade, centro - metade</code></pre>
+        <p>Essa é a função <a href="https://github.com/davi-1337/sopro/blob/main/train/emotional.py"><code>centers()</code></a>. Somo esses deslocamentos às curvas centralizadas do Qwen, limito cada ponto a ±2,5 e mando pro grafo. Lá dentro o ajuste emocional se soma à previsão da rede. O total fica entre −3 e +3 semitons.</p>
+        <p>Volta <a href="#compare">nos áudios lá de cima</a>. No primeiro par do Bento, medi 138,25 Hz na leitura alegre e 132,68 Hz na triste. Fazendo <code>12 × log₂(138,25 / 132,68)</code> dá 0,71 semitom. Depois da mudança, as medianas foram pra 142,27 e 115,21 Hz. Dá 3,65 semitons.</p>
+        <p>Essa é uma das frases que eu usei pra desenvolver o ajuste. Pra conferir se eu tinha resolvido o problema em outras, usei seis frases reservadas. Cada uma foi lida de três formas pelas duas vozes, dando 36 áudios por versão. Calculei a diferença entre alegre e triste em cada frase e tirei a mediana das seis diferenças por voz.</p>
+        <figure>
+          <a href="../assets/sopro/registro.svg"><img loading="lazy" src="../assets/sopro/registro.svg" width="700" height="512" alt="Em seis frases reservadas, a diferença mediana de altura entre a fala alegre e a triste do Bento passou de 0,68 para 3,65 semitons."></a>
+          <figcaption>Agora medindo o WAV que saiu do modelo. <a href="../assets/sopro/registro.excalidraw" download>baixar o desenho do Excalidraw ↓</a></figcaption>
+        </figure>
+        <p>No Bento a mediana passou de <a href="https://github.com/davi-1337/sopro/blob/main/results/holdout-independent-sopro.json">0,68</a> pra <a href="https://github.com/davi-1337/sopro/blob/main/results/holdout-contrast-sopro.json">3,65 semitons</a>. Na Luma foi de 3,36 pra 3,56. O 0,65 do slider vem do código, o 0,71 vem da frase que você ouviu e o 0,68 vem das outras seis frases. Eu mesmo quase misturei os três.</p>
+
+        <h2>O que a geleia de jabuticaba tem a ver com isso?</h2>
+        <p>Será que eu tava mudando a entonação e fazendo o modelo errar o que ele devia falar? Nas 36 leituras do teste de emoção o reconhecedor contou seis erros em 240 palavras, tanto antes quanto depois. A taxa de erro por palavra (WER) ficou em 2,5% nos dois casos.</p>
+        <p>Aí fui olhar outro teste. Dessa vez comparei o Kokoro original com o Sopro no modo natural. Peguei <a href="https://github.com/davi-1337/sopro/blob/main/bench/prompts.jsonl">20 frases</a>, gerei cada uma nas duas vozes e mandei o Whisper Small transcrever. Pra calcular a WER, eu somo o mínimo de inserções, remoções e trocas de palavras pra recuperar o texto original e divido pelo total de palavras da referência.</p>
+        <p>A WER caiu de <a href="https://github.com/davi-1337/sopro/blob/main/results/base.json">1,91% no Kokoro</a> pra <a href="https://github.com/davi-1337/sopro/blob/main/results/final.json">1,69% no Sopro</a>. Fui ver onde eu tinha melhorado e achei essa maravilha aqui.</p>
+        <blockquote>Na feira, provei geleia de jabuticaba, castanha torrada e um pedaço de goiabada.</blockquote>
+        <p>Era uma edição a menos em 472 palavras. De nove pra oito. O ganho inteiro veio da voz feminina falando “provei geleia”. Olha o que o Whisper escreveu.</p>
+        <div class="recordings" id="geleia">
+          <section>
+            <h3>Kokoro · 4 erros</h3>
+            <p>“Na feira, <mark>pro veiz de leia</mark> de jabuticaba…”</p>
+            <audio controls preload="none" aria-label="Geleia, Kokoro original" src="../assets/sopro/audio/geleia-kokoro.wav"></audio>
+          </section>
+          <section>
+            <h3>Sopro · 3 erros</h3>
+            <p>“Na feira, <mark>proveis de eleia</mark> de jabuticaba…”</p>
+            <audio controls preload="none" aria-label="Geleia, Sopro compacto" src="../assets/sopro/audio/geleia-sopro.wav"></audio>
+          </section>
+        </div>
+        <p>Eu escuto “provei geleia” nos dois kkkkkk. Troquei o reconhecedor pelo Whisper Large v3 Turbo e mandei os mesmos arquivos. Ele acertou a frase inteira nas duas versões e terminou com dois erros em 472 palavras pra cada modelo. Até o <a href="https://github.com/davi-1337/sopro/blob/main/results/changes.json">intervalo de 95% da diferença de WER</a> com o Small chegava em zero.</p>
+        <p>Tem mais um detalhe. Eu usei o próprio Small pra ajudar a escolher os vetores de estilo. Faz todo o sentido conferir o resultado com outro reconhecedor. E nenhum dos dois consegue responder se o Bento pareceu triste de verdade. Uma voz completamente robótica pode acertar todas as palavras.</p>
+        <p>Se eu fosse continuar amanhã, pegaria frases novas, sortearia a ordem das versões e pediria pra pessoas que falam português escolherem qual interpretação fez mais sentido pra elas. Já fiz uma <a href="https://github.com/davi-1337/sopro/blob/main/docs/ESCUTA.md">rodada exploratória com agentes de AI</a>. Ainda falta fazer esse teste com gente.</p>
+        <p>Enfim, comecei isso querendo treinar uma rede e o bug que mais dava pra ouvir tava num <code>np.clip</code> fora do treino. Pelo visto eu ainda tô fazendo o que sempre fiz nesse blog hehehehe.</p>
+
+        <h2>Pra quem quiser reproduzir</h2>
+        <p>Deixei o <a href="https://github.com/davi-1337/sopro/blob/main/docs/TRAINING.md">passo a passo do treino</a> e o <a href="https://github.com/davi-1337/sopro/blob/main/bench/README.md">protocolo de avaliação</a> no repo. Pra ouvir o modelo compacto, confere os requisitos do <a href="https://github.com/davi-1337/sopro#readme">README</a> e roda com o <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre><code>git clone https://github.com/davi-1337/sopro.git
+cd sopro
+uv run --locked python -m sopro say \
+  'Eu achei que você não vinha.' \
+  --voice bento --emotion triste --out bento.wav</code></pre>
+        <p>Troca <code>triste</code> por <code>alegre</code> e muda o nome do arquivo pra comparar. Também deixei <a href="../pt/ai.html">duas leituras da Luma</a> com o VoxCPM2. É outro motor do projeto. O experimento dos 3.682 parâmetros é o do Kokoro.</p>
+
+        <h2 id="references">Referências</h2>
+        <ul class="references">
+          <li><a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a>, Andrej Karpathy. Pra acompanhar o treino daqui, eu começaria por micrograd e pelas duas primeiras aulas de makemore.</li>
+          <li><a href="https://arxiv.org/abs/2006.04558">FastSpeech 2</a>, Ren et al. A seção 2.2 mostra como dar ao modelo informações de duração, altura e energia pra uma mesma sequência de sons.</li>
+          <li><a href="https://arxiv.org/abs/2306.07691">StyleTTS 2</a>, Li et al. A seção 3 explica a separação entre estilo acústico e prosódico. O paper usa difusão de estilo. O <a href="https://huggingface.co/hexgrad/Kokoro-82M#model-facts">Kokoro que usei</a> dispensa essa etapa.</li>
+          <li><a href="https://arxiv.org/abs/2205.12446">FLEURS</a>, Conneau et al. O paper descreve a coleta de leituras em 102 idiomas. Usei as transcrições pra conseguir pares com o mesmo conteúdo em português brasileiro.</li>
+          <li><a href="https://arxiv.org/abs/2601.15621">Qwen3-TTS Technical Report</a>. O controle por descrição me permitiu variar a intenção mantendo o texto fixo. Comparei as curvas com as medições do <a href="https://doi.org/10.5281/zenodo.5427549">emoUERJ</a>.</li>
+          <li><a href="https://arxiv.org/abs/2212.04356">Robust Speech Recognition via Large-Scale Weak Supervision</a>, Radford et al. É o paper do Whisper, o reconhecedor que usei pra procurar erros de transcrição.</li>
+        </ul>
+        <p>Obrigado por ler até aqui. Se você ouviu “pro veiz de leia”, por favor me avisa :D</p>
+        <p class="links"><a href="https://github.com/davi-1337/sopro">github ↗</a> <a href="https://huggingface.co/davim0/Sopro-PTBR">hugging face ↗</a> <a href="https://github.com/davi-1337/sopro/blob/main/paper/sopro.pdf">paper ↗</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../pt/index.html">todos os posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
+</body>
+</html>

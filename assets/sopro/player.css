@@ -1,0 +1,172 @@
+audio { max-width: 100%; display: block; }
+audio:not([controls]) { display: none; }
+#compare, .recordings {
+  margin: 1.7em 0;
+  border: 1px solid #313932;
+  background: #141915;
+  border-radius: 12px;
+  padding: 22px 25px;
+}
+#compare blockquote {
+  margin: 24px 0 18px;
+  padding: 0;
+  font-size: 1.26rem;
+  font-weight: 560;
+  letter-spacing: -.025em;
+  text-align: center;
+  line-height: 1.4;
+  border: none;
+  color: var(--ink);
+}
+.switches, .pair-line, .player, .guess {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.switches { justify-content: space-between; }
+.switches fieldset {
+  display: flex;
+  min-width: 0;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 7px;
+  border: 0;
+  margin: 0;
+}
+.switches span, .guess button {
+  display: block;
+  font: 500 .84rem/1.5 var(--mono);
+  padding: 4px 14px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.switches label { cursor: pointer; }
+.switches input:checked + span { color: var(--ink); background: #354134; }
+.switches label:hover span { color: var(--ink); }
+.switches input:focus-visible + span { outline: 2px solid var(--mint); }
+.player {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  gap: 16px;
+}
+.pair-line { font: 600 1.12rem var(--mono); gap: 15px; }
+.pair-line + .pair-line { margin-top: 10px; }
+.pair-line, .recordings section { --signal: var(--mint); color: var(--signal); }
+.pair-line + .pair-line, .recordings section + section { --signal: var(--accent); }
+.play {
+  border-radius: 50%;
+  background: var(--signal);
+  width: 35px;
+  height: 35px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.play:hover { box-shadow: 0 0 0 4px #ffffff19; }
+.play::before {
+  content: "";
+  margin-left: 3px;
+  border: 6px solid transparent;
+  border-width: 7px 0 7px 11px;
+  border-left-color: var(--bg);
+}
+.play.playing::before {
+  margin: 0;
+  border: solid var(--bg);
+  border-width: 0 4px;
+  width: 4px;
+  height: 13px;
+}
+.wave { flex: 1; position: relative; height: 44px; }
+.wave svg,.wave input { width: 100%; height: 100%; position: absolute; inset: 0; }
+.wave svg { stroke: var(--signal); opacity: .5; }
+.wave svg + svg { opacity: 1; clip-path: inset(0 calc(100% - var(--position)) 0 0); }
+.wave input { margin: 0; opacity: 0; }
+.wave:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wave:hover svg:first-child { opacity: .8; }
+.duration { font: .82rem var(--mono); color: var(--body); min-width: 5ch; text-align: right; }
+.guess,.answer {
+  justify-content: center;
+  margin-top: 20px;
+  border-top: 1px solid #313932;
+  padding-top: 18px;
+  min-height: 51px;
+  text-align: center;
+  font-size: .95rem;
+}
+.guess button { color: var(--ink); border: 1px solid #495344; padding: 5px 16px; }
+.guess button:hover { border-color: var(--accent); }
+.answer:empty { display: none; }
+.answer { color: var(--ink); }
+.recordings { margin-bottom: 12px; }
+.recordings h3 { color: var(--signal); font: 500 .89rem var(--mono); }
+.recordings p { color: var(--ink); margin: 5px 0 7px; }
+.recordings section + section { border-top: 1px solid var(--dim); padding-top: 16px; margin-top: 16px; }
+@media(max-width:600px) {
+  #compare,.recordings { padding: 16px 14px; }
+  .switches span { padding: 4px clamp(5px, 1.75vw, 12px); font-size: .79rem; }
+  .switches { gap: 4px; flex-wrap: wrap; }
+  .player, .pair-line,.guess { gap: 9px; }
+  #compare blockquote { font-size: 1.08rem; margin: 20px 0 12px; }
+  .guess { font-size: .87rem; }
+  .guess button { padding: 6px 11px; }
+  .wave { height: 38px; }
+  .duration { font-size: .75rem; }
+}
+.recordings mark { color: var(--signal); background: none; }
+.tweak {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--body);
+  font: .84rem var(--mono);
+  margin: 0 0 1.5em;
+}
+.tweak input { flex: 1; min-width: 90px; margin: 0; accent-color: var(--mint); }
+.tweak output { color: var(--mint); min-width: 15ch; }
+.tweak button { text-decoration: underline; color: var(--accent); text-underline-offset: .23em; }
+@media (max-width: 485px) {
+  .tweak input { flex: 1 0 66%; }
+  .tweak output { flex: 1; }
+  .clip pre { padding-inline: 10px; font-size: 12px; }
+}
+
+.pitch-plot { margin-top: 1em; color: var(--muted); font-size: .88rem; }
+.pitch-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; }
+.pitch-legend span:first-child { color: var(--mint); }
+.pitch-legend span + span { color: var(--accent); }
+.pitch-legend span::before {
+  content: ""; display: inline-block; width: 1.35em; margin: 0 .45em .25em 0;
+  border-top: 2px solid currentColor;
+}
+.pitch-legend span + span::before { border-top-style: dashed; }
+.pitch-grid {
+  position: relative; height: 155px; margin: 1rem .75rem 2rem 4.5em;
+  font: .72rem/1.25 var(--mono);
+}
+.pitch-grid span { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); white-space: nowrap; }
+.pitch-grid span:nth-child(1) { top: 7.69%; }
+.pitch-grid span:nth-child(2) { top: 46.15%; }
+.pitch-grid span:nth-child(3) { top: 84.62%; }
+.pitch-grid svg { display: block; width: 100%; height: 100%; }
+.pitch-grid svg ~ span { right: auto; top: 100%; transform: translateX(-50%); }
+.pitch-grid span:nth-last-child(3) { left: 0; }
+.pitch-grid span:nth-last-child(2) { left: 50%; }
+.pitch-grid span:last-child { left: 100%; }
+.trace { stroke: var(--mint); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.trace + .trace { stroke: var(--accent); }
+.pitch-plot p { line-height: 1.5; margin: .5em 0 0; }
+.pitch-info { color: var(--ink); }
+.experiment { margin: 1.4em 0; border-left: 2px solid #76a350; padding-left: 1em; }
+.experiment summary { color: var(--accent); cursor: pointer; font-weight: 520; }
+.post-content .references li { margin: .85em 0; }
+#compare, #references { scroll-margin-top: 22px; }
+@media(max-width:600px) {
+  .pitch-legend { font-size: .77rem; }
+  .pitch-grid { height: 122px; }
+  .post-meta { flex-wrap: wrap; gap: 6px 12px; }
+}
+
+.recordings p small { color: var(--muted); font-size: .88rem; }

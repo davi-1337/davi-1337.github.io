@@ -1,137 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>origin story (sop internals) ~ davi-1337</title>
-<link href="../assets/images.jpeg" rel="icon" type="image/jpeg"/>
-<style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: #0a0a0a;
-      color: #b0b0b0;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      padding: 20px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    ::selection { background: #00ff41; color: #0a0a0a; }
-    a { color: #00ff41; text-decoration: none; }
-    a:hover { color: #fff; }
-    .g { color: #00ff41; }
-
-    nav {
-      padding: 10px 0;
-      margin-bottom: 25px;
-      border-bottom: 1px solid #1a1a1a;
-      font-size: 13px;
-    }
-
-    nav a { margin-right: 20px; color: #666; }
-    nav a:hover { color: #00ff41; }
-
-    .post-header {
-      margin-bottom: 30px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 15px;
-    }
-
-    .post-header h1 {
-      color: #00ff41;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    .post-meta { color: #444; font-size: 12px; }
-
-    .post-tag {
-      font-size: 11px;
-      padding: 1px 6px;
-      border: 1px solid #222;
-      margin-left: 8px;
-    }
-    .post-tag.web2 { border-color: #3b82f6; color: #3b82f6; }
-
-    .post-content h2 {
-      color: #00ff41;
-      font-size: 16px;
-      font-weight: normal;
-      margin: 25px 0 10px 0;
-    }
-
-    .post-content h3 {
-      color: #00ff41;
-      font-size: 15px;
-      font-weight: normal;
-      margin: 20px 0 10px 0;
-    }
-
-    .post-content p { margin-bottom: 12px; }
-    .post-content ul { margin: 10px 0 10px 20px; }
-    .post-content ol { margin: 10px 0 10px 25px; }
-    .post-content li { margin-bottom: 5px; }
-    .post-content img { max-width: 100%; border: 1px solid #1a1a1a; margin: 15px 0; }
-
-    .post-content blockquote {
-      border-left: 2px solid #00ff41;
-      margin: 15px 0;
-      padding-left: 12px;
-      color: #888;
-    }
-
-    .post-content hr {
-      border: 0;
-      border-top: 1px solid #1a1a1a;
-      margin: 25px 0;
-    }
-
-    .post-content code {
-      color: #00ff41;
-      background: #111;
-      padding: 1px 4px;
-    }
-
-    .post-content pre {
-      background: #111;
-      border: 1px solid #1a1a1a;
-      padding: 12px;
-      overflow-x: auto;
-      margin: 15px 0;
-    }
-
-    .post-content pre code {
-      background: transparent;
-      padding: 0;
-      color: #b0b0b0;
-    }
-
-    .post-content pre .src {
-      color: #555;
-      display: block;
-      margin-bottom: 8px;
-      font-size: 12px;
-      border-bottom: 1px solid #1a1a1a;
-      padding-bottom: 6px;
-    }
-    .post-content pre .src a { color: #666; }
-    .post-content pre .src a:hover { color: #00ff41; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Origin Story (SOP Internals) ~ davi-1337</title>
+  <meta name="description" content="Origin Story (SOP Internals) · davi-1337">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
 </head>
-<body>
-<nav>
-<a href="../index.html"><span class="g">[~]</span> home</a>
-<a href="../about.html"><span class="g">[~]</span> about</a>
-</nav>
-<div class="post-header">
-<h1>&gt; Origin Story (SOP Internals)</h1>
-<p class="post-meta">2026-07-12 // davi-1337 <span class="post-tag web2">web2</span></p>
-</div>
+<body data-original="en">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">davi-1337</a>
+    <nav aria-label="Menu">
+      <a href="../index.html" aria-current="location">blog</a>
+      <a href="../ai.html">AI</a>
+      <a href="../about.html">about</a>
+      <a href="https://davi1337.gitbook.io/">ctf</a>
+      <a href="https://github.com/davi-1337">github</a>
+    </nav>
+    <nav class="language" aria-label="Language">
+      <a lang="en" hreflang="en" href="../posts/origin-story-sop-internals.html" aria-label="English" title="English" aria-current="true"><span aria-hidden="true">🇺🇸</span></a>
+      <a lang="pt-BR" hreflang="pt-BR" href="../posts/origin-story-sop-internals.html?lang=pt" aria-label="Português" title="Português do Brasil"><span aria-hidden="true">🇧🇷</span></a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <article>
+      <header class="post-header">
+        <div class="post-meta"><time datetime="2026-07-12">12 Jul 2026</time> <a class="tag" data-tag="web2" href="../index.html?tag=web2">#web2</a></div>
+        <h1>Origin Story (SOP Internals)</h1>
+      </header>
 <div class="post-content">
 
 <blockquote>
@@ -204,8 +104,8 @@ class SchemeHostPort {
 <p>Here's the first thing that surprised me when I started reading the actual code. There isn't <em>one</em> Same Origin Policy implementation in Chromium. There are basically two representations of an origin that have to agree with each other:</p>
 
 <ol>
-<li><strong><code>url::Origin</code></strong> (in <code>//url</code>) — the browser-process / "everywhere" representation. This is the one used in the C++ backend, in Mojo IPC, in network code, etc.</li>
-<li><strong><code>blink::SecurityOrigin</code></strong> (in Blink, the renderer) — the representation the actual rendering engine uses when it's deciding whether one frame's JavaScript can touch another frame's DOM.</li>
+<li><strong><code>url::Origin</code></strong> (in <code>//url</code>) · the browser-process / "everywhere" representation. This is the one used in the C++ backend, in Mojo IPC, in network code, etc.</li>
+<li><strong><code>blink::SecurityOrigin</code></strong> (in Blink, the renderer) · the representation the actual rendering engine uses when it's deciding whether one frame's JavaScript can touch another frame's DOM.</li>
 </ol>
 
 <p>These two <em>must</em> stay in sync, and Chromium even has tests and past bugs specifically about making <code>blink::SecurityOrigin</code> and <code>url::Origin</code> agree with each other. When I say "SOP INTERNALS" for the rest of this post, I'm mostly talking about the Blink side, <code>SecurityOrigin</code>, because that's the layer that actually gates DOM access, which is the original thing the SOP was invented to protect.</p>
@@ -239,9 +139,9 @@ class SecurityOrigin {
 <p>Notice a few things immediately:</p>
 
 <ul>
-<li>There's a <code>protocol_</code>, <code>host_</code>, <code>port_</code> — the tuple, exactly like <code>url::Origin</code>.</li>
+<li>There's a <code>protocol_</code>, <code>host_</code>, <code>port_</code> · the tuple, exactly like <code>url::Origin</code>.</li>
 <li>There's a separate <code>domain_</code>, which starts equal to <code>host_</code> but can be changed by <code>document.domain</code>. This is the legacy relaxation mechanism.</li>
-<li>There's <code>nonce_if_opaque_</code> and <code>precursor_origin_</code> — the opaque-origin machinery.</li>
+<li>There's <code>nonce_if_opaque_</code> and <code>precursor_origin_</code> · the opaque-origin machinery.</li>
 <li>There's <code>universal_access_</code>, a "skip all checks" god-mode flag used for special contexts.</li>
 </ul>
 
@@ -331,9 +231,9 @@ bool SecurityOrigin::CanAccess(const SecurityOrigin* other,
 <p>So the access decision is really three gates stacked:</p>
 
 <ol>
-<li><strong><code>universal_access_</code></strong> — a bypass for privileged contexts. If it's set, everything is allowed. (This is a flag you never want set on an attacker-controlled origin, obviously.)</li>
-<li><strong><code>IsSameOriginDomainWith</code></strong> — same-origin, but taking <code>document.domain</code> into account.</li>
-<li><strong>Agent cluster match</strong> — even if the origins are "the same domain", the two documents must be in the same agent cluster (roughly: the same synchronous scripting group). This is a newer defense that limits the blast radius of <code>document.domain</code> and cross-origin isolation.</li>
+<li><strong><code>universal_access_</code></strong> · a bypass for privileged contexts. If it's set, everything is allowed. (This is a flag you never want set on an attacker-controlled origin, obviously.)</li>
+<li><strong><code>IsSameOriginDomainWith</code></strong> · same-origin, but taking <code>document.domain</code> into account.</li>
+<li><strong>Agent cluster match</strong> · even if the origins are "the same domain", the two documents must be in the same agent cluster (roughly: the same synchronous scripting group). This is a newer defense that limits the blast radius of <code>document.domain</code> and cross-origin isolation.</li>
 </ol>
 
 <p>This <code>CanAccess</code> is what ultimately gets called, through Blink's binding layer, whenever JavaScript in one window reaches for another window's properties. That binding-layer entry point lives here:</p>
@@ -451,7 +351,7 @@ static Origin Resolve(const GURL&amp; url, const Origin&amp; base_origin);</code
 
 <p>I mentioned agent clusters in <code>CanAccess</code>, let me explain why they exist, because it's a modern (and important) layer.</p>
 
-<p>Same-origin isn't only about "can I read your DOM". It's also about "can we share synchronous, mutable memory" — think <code>SharedArrayBuffer</code>, synchronous scripting, <code>document.domain</code>. Post-Spectre, the browser can't just let any two same-origin-<em>looking</em> documents share memory synchronously, because that opens timing side channels. So Chromium groups documents into <strong>agent clusters</strong>: sets of execution contexts that are allowed to synchronously script each other. Two documents can pass the tuple/domain check and <em>still</em> be denied access if they're in different agent clusters (for example when one has opted into origin isolation via <code>Origin-Agent-Cluster</code>).</p>
+<p>Same-origin isn't only about "can I read your DOM". It's also about "can we share synchronous, mutable memory" · think <code>SharedArrayBuffer</code>, synchronous scripting, <code>document.domain</code>. Post-Spectre, the browser can't just let any two same-origin-<em>looking</em> documents share memory synchronously, because that opens timing side channels. So Chromium groups documents into <strong>agent clusters</strong>: sets of execution contexts that are allowed to synchronously script each other. Two documents can pass the tuple/domain check and <em>still</em> be denied access if they're in different agent clusters (for example when one has opted into origin isolation via <code>Origin-Agent-Cluster</code>).</p>
 
 <p>That's the <code>agent_cluster_id_ != other-&gt;agent_cluster_id_</code> branch we saw. It's the SOP evolving from a pure "scheme/host/port" rule into something that also accounts for process/memory isolation. The 1995 policy grew up hehehe.</p>
 
@@ -497,22 +397,25 @@ static Origin Resolve(const GURL&amp; url, const Origin&amp; base_origin);</code
 
 <h2>References</h2>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=bSJm8-zJTzQ&amp;t=517s">LiveOverflow — The Same Origin Policy explained</a></li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/origin.h">url/origin.h</a> — <code>url::Origin</code>, tuple vs opaque origins, nonce, precursor</li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/origin.cc">url/origin.cc</a> — <code>Create()</code> / <code>Resolve()</code> origin derivation</li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/scheme_host_port.h">url/scheme_host_port.h</a> — the (scheme, host, port) tuple</li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/weborigin/security_origin.h">third_party/blink/renderer/platform/weborigin/security_origin.h</a> — <code>blink::SecurityOrigin</code></li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/weborigin/security_origin.cc">third_party/blink/renderer/platform/weborigin/security_origin.cc</a> — <code>IsSameOriginWith</code>, <code>CanAccess</code>, <code>IsSameOriginDomainWith</code></li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/binding_security.cc">third_party/blink/renderer/bindings/core/v8/binding_security.cc</a> — <code>ShouldAllowAccessTo</code></li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:docs/security/origin-vs-url.md">docs/security/origin-vs-url.md</a> — why origins, not URLs, for security decisions</li>
-<li><a href="https://developer.chrome.com/blog/immutable-document-domain">Chrome for Developers — disabling document.domain relaxation</a></li>
-<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">MDN — Same-origin policy</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Same-origin_policy">Wikipedia — Same-origin policy (history)</a></li>
+<li><a href="https://www.youtube.com/watch?v=bSJm8-zJTzQ&amp;t=517s">LiveOverflow · The Same Origin Policy explained</a></li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/origin.h">url/origin.h</a> · <code>url::Origin</code>, tuple vs opaque origins, nonce, precursor</li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/origin.cc">url/origin.cc</a> · <code>Create()</code> / <code>Resolve()</code> origin derivation</li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:url/scheme_host_port.h">url/scheme_host_port.h</a> · the (scheme, host, port) tuple</li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/weborigin/security_origin.h">third_party/blink/renderer/platform/weborigin/security_origin.h</a> · <code>blink::SecurityOrigin</code></li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/weborigin/security_origin.cc">third_party/blink/renderer/platform/weborigin/security_origin.cc</a> · <code>IsSameOriginWith</code>, <code>CanAccess</code>, <code>IsSameOriginDomainWith</code></li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/binding_security.cc">third_party/blink/renderer/bindings/core/v8/binding_security.cc</a> · <code>ShouldAllowAccessTo</code></li>
+<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:docs/security/origin-vs-url.md">docs/security/origin-vs-url.md</a> · why origins, not URLs, for security decisions</li>
+<li><a href="https://developer.chrome.com/blog/immutable-document-domain">Chrome for Developers · disabling document.domain relaxation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">MDN · Same-origin policy</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Same-origin_policy">Wikipedia · Same-origin policy (history)</a></li>
 </ul>
 
 </div>
-<footer>
-<p><a href="../index.html">&lt;- home</a> // davi-1337 © 2026</p>
-</footer>
+    </article>
+  </main>
+  <footer class="bottom">
+    <a href="../index.html">all posts</a>
+    <span>© 2026 davi-1337</span>
+  </footer>
 </body>
 </html>
