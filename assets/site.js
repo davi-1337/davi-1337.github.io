@@ -18,7 +18,7 @@
       if (target.origin !== location.origin) continue;
       link.href = new URL("../pt/" + target.pathname.split("/").pop() + target.search + target.hash, assets);
     }
-    for (const link of document.querySelectorAll(".post-content a[hreflang=en]")) {
+    for (const link of document.querySelectorAll("article a[hreflang=en]")) {
       const target = new URL(link.href);
       if (target.origin !== location.origin || !target.pathname.startsWith("/posts/")) continue;
       target.searchParams.set("lang", "pt");

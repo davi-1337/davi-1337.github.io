@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d0c">
   <title>HITCON 2024 ~ davi-1337</title>
-  <meta name="description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <meta name="description" content="Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/site.js"></script>
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="davi-1337">
   <meta property="og:title" content="HITCON 2024">
-  <meta property="og:description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <meta property="og:description" content="Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D">
   <meta property="og:url" content="https://davi-1337.github.io/posts/hitcon-2024.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://davi-1337.github.io/assets/social/hitcon-2024.png">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@davi1337_">
   <meta name="twitter:title" content="HITCON 2024">
-  <meta name="twitter:description" content="A day with ljp_tw’s HITCON challenge and a closer look at why V8 keeps JavaScript objects in a sandbox.">
+  <meta name="twitter:description" content="Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D">
   <meta name="twitter:image" content="https://davi-1337.github.io/assets/social/hitcon-2024.png">
   <meta name="twitter:image:alt" content="HITCON 2024. Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. [...]">
   <meta property="article:published_time" content="2026-09-08T03:29:23.608Z">
@@ -57,12 +57,27 @@
       <div class="post-content">
         <blockquote class="origin" cite="https://davi1337.gitbook.io/public/hitcon-2024">
           <span aria-hidden="true">&gt;</span>
-          <span>I moved this excerpt from <a href="https://davi1337.gitbook.io/public">my old GitBook</a> to this blog.</span>
+          <span>I moved excerpts from <a href="https://davi1337.gitbook.io/public">my old GitBook</a> to this blog.</span>
         </blockquote>
-        <p>Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D</p>
-        <h2>The V8 sandbox</h2>
+        <p class="subtitle">Today I decided to take a day to tackle a V8 challenge and (try to) write a good write-up about it. After all, as many say, we learn more when we teach :D</p>
+        <pre><code>Author: ljp_tw</code></pre>
+        <p><strong>Hello World!</strong> In this write-up, I want to introduce you (the reader) to the exploration of the V8 sandbox. If you don't known V8 is a JS engine , and it have their own heap sandbox to make exploitation harder ( <em><strong>unfortunately :(</strong></em> ).</p>
+        <h3 id="the-v8s-sandbox">The V8's Sandbox</h3>
         <p>The V8 heap sandbox is basically a huge reserved memory region where V8 keeps all the untrusted Javascript objects. Even if a bug gives to us arbitrary read/write in the heap, V8 tries to keep this access trapped inside that region. Instead of storing raw 64-bit pointers, it uses offsets for objects inside the sandbox and pointer tables for objects outside of it.</p>
-        <p>Challenge by <strong>ljp_tw</strong>.</p>
+        <p>Some good references:</p>
+        <p><a href="https://v8.dev/blog/sandbox">https://v8.dev/blog/sandbox</a></p>
+        <p><a href="https://chromium.googlesource.com/v8/v8/+/HEAD/docs/sandbox/architecture.md">https://chromium.googlesource.com/v8/v8/+/HEAD/docs/sandbox/architecture.md</a></p>
+        <p><a href="https://docs.google.com/document/d/1FM4fQmIhEqPG8uGp5o9A-mnPB5BOeScZYpkHjo0KKA8/edit">https://docs.google.com/document/d/1FM4fQmIhEqPG8uGp5o9A-mnPB5BOeScZYpkHjo0KKA8/edit</a></p>
+        <div class="omission" role="separator" aria-label="Excerpt break">[...]</div>
+        <h3 id="trusted-pointer-table">Trusted Pointer Table</h3>
+        <p>The Trusted Pointer Table (I will be referring to it as TPT) is one of the mechanism from V8 to deal with pointers that reference objects outside the cage. V8 instead of storing an raw 64-bits pointer into an in-cage object, it stores an indirect handle that is later resolved through the TPT to the actual objected into a Trusted Space.</p>
+        <p>Each entry in the TPT stores the real pointer together with an `<code>IndirectPointerTag</code>` , which is used for the handle get resolved as the trusted object type. If you wanna get deeper into that you can read:</p>
+        <p><a href="https://docs.google.com/document/d/1FM4fQmIhEqPG8uGp5o9A-mnPB5BOeScZYpkHjo0KKA8/edit?tab=t.0#heading=h.xzptrog8pyxf">https://docs.google.com/document/d/1FM4fQmIhEqPG8uGp5o9A-mnPB5BOeScZYpkHjo0KKA8/edit?tab=t.0#heading=h.xzptrog8pyxf</a></p>
+        <p><a href="https://chromium.googlesource.com/v8/v8/+/HEAD/docs/sandbox/architecture.md">https://chromium.googlesource.com/v8/v8/+/HEAD/docs/sandbox/architecture.md</a></p>
+        <p><a href="https://chromium.googlesource.com/v8/v8.git/+/HEAD/src/sandbox/GLOSSARY.md?">https://chromium.googlesource.com/v8/v8.git/+/HEAD/src/sandbox/GLOSSARY.md?</a></p>
+        <p><a href="https://docs.google.com/document/d/1IrvzL4uX_Zv0k2Iakdp_q_z33bj-qlYF5IesGpXW0fM/edit?tab=t.0#heading=h.xzptrog8pyxf">https://docs.google.com/document/d/1IrvzL4uX_Zv0k2Iakdp_q_z33bj-qlYF5IesGpXW0fM/edit?tab=t.0#heading=h.xzptrog8pyxf</a></p>
+        <p><a href="https://docs.google.com/document/d/1HSap8-J3HcrZvT7-5NsbYWcjfc0BVoops5TDHZNsnko/edit?tab=t.0#heading=h.suker1x4zgzz">https://docs.google.com/document/d/1HSap8-J3HcrZvT7-5NsbYWcjfc0BVoops5TDHZNsnko/edit?tab=t.0#heading=h.suker1x4zgzz</a></p>
+        <div class="omission" role="separator" aria-label="Excerpt break">[...]</div>
       </div>
     </article>
   </main>

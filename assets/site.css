@@ -291,6 +291,15 @@ nav a[aria-current],nav a:hover { color: var(--accent); text-decoration: underli
 .origin > span:first-child { color: var(--accent); font-weight: 500; }
 .origin a { text-decoration: underline dotted; }
 .origin a:hover { text-decoration-style: solid; }
+.post-content .subtitle { font-size: 1.13em; color: var(--muted); }
+.post-content .omission {
+  color: var(--muted);
+  font: .85rem/1.5 var(--mono);
+  margin-block: 1.8rem;
+}
+.post-content .snapshot { border-radius: 6px; }
+.post-neighbor { margin-top: 2.2rem; font-size: .84rem; }
+.post-neighbor a { color: var(--accent); }
 .post-content hr { margin: 2rem 0; border: 0; height: 1px; background: var(--dim); }
 .post-content :is(code,pre) { font: .9em/1.65 var(--mono); }
 .post-content :not(pre)>code { color: var(--mint); border-radius: 4px; padding: 1px 4px; background: var(--panel); }
